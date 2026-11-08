@@ -2,17 +2,17 @@
 <div class="modal fade" id="editMediaModal" tabindex="-1" aria-labelledby="media-details-title" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
     <div class="modal-content ">
-      <div class="modal-header">
-        <h5 class="modal-title" id="media-details-title">Detalles del archivo</h5>
-        <div class="d-flex align-items-center gap-2 ms-auto me-2">
-          <button type="button" class="btn btn-sm btn-outline-secondary" id="editMediaPrev" aria-label="Anterior" title="Anterior">
-            <span aria-hidden="true">←</span>
+      <div class="modal-header py-0 pe-0">
+        <h5 class="modal-title py-3" id="media-details-title">Detalles del archivo</h5>
+        <div class="media-details-controls d-flex align-self-stretch flex-shrink-0 ms-auto">
+          <button type="button" class="btn" id="editMediaPrev" aria-label="Anterior" title="Anterior">
+            <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg>
           </button>
-          <button type="button" class="btn btn-sm btn-outline-secondary" id="editMediaNext" aria-label="Siguiente" title="Siguiente">
-            <span aria-hidden="true">→</span>
+          <button type="button" class="btn" id="editMediaNext" aria-label="Siguiente" title="Siguiente">
+            <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
           </button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
         </div>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
       </div>
 
       <div  class="modal-body ">
