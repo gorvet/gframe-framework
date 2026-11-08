@@ -93,10 +93,6 @@
                     <button type="button" class="btn btn-outline-secondary btn-sm" data-mp-copy disabled>Copiar URL</button>
                     <a data-mp-original class="btn btn-outline-secondary btn-sm" target="_blank" rel="noopener noreferrer">Abrir original</a>
                   </div>
-                  <div class="d-flex flex-wrap justify-content-end gap-2">
-                    <button type="button" class="btn btn-outline-secondary btn-sm" data-mp-discard disabled>Descartar cambios</button>
-                    <button type="button" class="btn btn-primary btn-sm" data-mp-save disabled>Guardar atributos</button>
-                  </div>
                 </div>
                 <p class="visually-hidden" data-mp-details-status role="status"></p>
               </aside>

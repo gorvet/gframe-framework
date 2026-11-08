@@ -178,7 +178,7 @@ var bsModal = bootstrap.Modal.getOrCreateInstance($modal[0]);
     if (leavingDetails) return;
     if (!state.dirty && !detailsSave) { if (mayLeaveDetails()) next(); return; }
     leavingDetails = true;
-    saveDetails(false).done(function(saved) {
+    saveDetails().done(function(saved) {
       leavingDetails = false;
       if (saved && state.resolve) next();
     });
@@ -279,20 +279,14 @@ var bsModal = bootstrap.Modal.getOrCreateInstance($modal[0]);
 
   $details.on('input', '[data-mp-name], [data-mp-alt]', function() { state.dirty = true; $status.text(message('unsaved')); });
   $details.on('keydown', '[data-mp-name]', function(event) {
-    if (event.key === 'Enter') { event.preventDefault(); $details.find('[data-mp-save]').trigger('click'); }
+    if (event.key === 'Enter') { event.preventDefault(); saveDetails(); }
   });
-  $modal.on('click.mediaPickerDetails', '[data-mp-discard]', function() { if (!state.saving && state.active) fillDetails(state.active); });
   $details.on('click', '[data-mp-copy]', function() {
     if (!navigator.clipboard || !navigator.clipboard.writeText) { notify('copy_failed'); return; }
     navigator.clipboard.writeText(String($modal.find('#mp-file-url').val() || ''))
       .then(function() { notify('copied', 'success'); }).catch(function() { notify('copy_failed'); });
   });
-  $details.on('click', '[data-mp-save]', function(event) {
-    event.preventDefault();
-    saveDetails(true);
-  });
-
-  function saveDetails(manual) {
+  function saveDetails() {
     if (detailsSave) return detailsSave;
     if (!state.dirty) return $.Deferred().resolve(true).promise();
     if (!state.active || state.saving) { notify('wait_save', 'warning'); return $.Deferred().resolve(false).promise(); }
@@ -310,7 +304,6 @@ var bsModal = bootstrap.Modal.getOrCreateInstance($modal[0]);
       fillDetails(item);
       if (state.selected.has(item.id)) state.selected.set(item.id, item);
       saved = true;
-      if (manual) notify('saved', 'success');
       $modal.find('[data-mp-detail="' + item.id + '"]').text(item.original_name || item.name || '');
       lib.load(lib.state.page || 1, {push: false, makeActive: true});
     }).fail(function(xhr, status, error) {

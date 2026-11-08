@@ -53,6 +53,7 @@ test('Selector real: subida, guardado automático de atributos, orden, cancelaci
       await modal.waitFor({state: 'hidden'});
     };
     const ids = () => modal.locator('[data-mp-selection-id]').evaluateAll(elements => elements.map(el => Number(el.dataset.mpSelectionId)));
+    assert.equal(await modal.locator('[data-mp-save], [data-mp-discard]').count(), 0);
 
     // Fallo rojo previsto: el selector original no muestra ni ordena toda la composición.
     await open({multiple: true, selected: [1, 2], max: 4, kind: 'images'});
@@ -124,7 +125,7 @@ test('Selector real: subida, guardado automático de atributos, orden, cancelaci
     const unchanged = await (await page.request.post(base + '/ajax/admin/media/details', {form: {media_id: '1'}})).json();
     assert.equal(unchanged.data.alt_text, 'Descripción de prueba');
     unlinkSync(join(root, 'deny-save'));
-    await modal.locator('[data-mp-discard]').click();
+    await modal.locator('#mp-alt-text').fill('Descripción de prueba');
     await close();
 
     // Un corte de red al cerrar conserva tanto el modal como la edición.
