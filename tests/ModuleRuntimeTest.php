@@ -195,7 +195,8 @@ final class ModuleRuntimeTest extends TestCase
 
     public function testUserAdministrationUsesTheSameCustomPartialForInitialViewAndAjax(): void
     {
-        ModuleRuntime::initialize(ModuleCatalog::frameworkDefault(), ['user-admin'], ABSPATH);
+        define('site_url', 'https://example.test/subproject/');
+        ModuleRuntime::initialize(ModuleCatalog::frameworkDefault(), ['user-admin', 'admin-panel'], ABSPATH);
         ModuleRuntime::createCustomizationDirectories(ModuleCatalog::frameworkDefault()->get('user-admin'), ABSPATH);
         file_put_contents(ABSPATH . 'app/views/user-admin/_userList.php', '<?php echo "custom-user-list";');
         file_put_contents(ABSPATH . 'app/controllers/user-admin/UserAdminController.php', '<?php namespace App\\Controllers\\UserAdmin; class UserAdminController extends \\GFrame\\Modules\\UserAdmin\\Controllers\\UserAdminController { public function __construct() {} public function index(): array { return ["status"=>"success", "data"=>["users"=>["status"=>"success", "data"=>[]], "roles"=>[], "can_manage"=>false]]; } }');

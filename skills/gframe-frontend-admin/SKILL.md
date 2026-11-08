@@ -60,6 +60,7 @@ Use this when creating or modifying GFrame admin views, application overrides, o
 - The only acceptable JS text literals are small local UI feedback strings for `alertToast` or `swalAlert` when the backend does not already provide the message and the module truly needs immediate feedback.
 - Do not move server-rendered list or fragment markup into JS string templates when the module already uses backend partials.
 - Do not add `border-0` or `shadow-sm` to cards by default.
+- Admin content cards require a direct `.card-header` containing their semantic title before `.card-body`; never put the card title in the body. Apply the breadcrumb, card and optional outline modifier contract in `references/view-form-structure.md`.
 
 ## Expected File Set
 

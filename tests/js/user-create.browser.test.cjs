@@ -9,7 +9,7 @@ test('Alta administrativa valida, incluye CSRF y evita duplicados; funciona en m
   const {chromium} = require('playwright');
   const root = join(__dirname, '../..');
   const rendered = spawnSync(process.env.GFRAME_TEST_PHP || 'php', ['-r',
-    'require "packages/autoload.php"; session_start(); define("site_url", "https://example.test/"); $_SESSION=["csrfToken"=>"test-token","csrfTimestamp"=>time()]; $data=["data"=>["roles"=>[["role_id"=>2,"name"=>"Usuario"]]]]; include "resources/modules/user-admin/application/app/views/user-admin/user-adminCreate.php"; session_destroy();'
+    'require "packages/autoload.php"; session_start(); define("site_url", "https://example.test/"); \\GFrame\\Modules\\ModuleRuntime::initialize(\\GFrame\\Modules\\ModuleCatalog::frameworkDefault(), ["user-admin", "admin-panel"], getcwd()); $_SESSION=["csrfToken"=>"test-token","csrfTimestamp"=>time()]; $data=["data"=>["roles"=>[["role_id"=>2,"name"=>"Usuario"]]]]; include "resources/modules/user-admin/application/app/views/user-admin/user-adminCreate.php"; session_destroy();'
   ], {cwd: root, encoding: 'utf8'});
   assert.equal(rendered.status, 0, rendered.stderr);
   const browser = await chromium.launch({headless: true,

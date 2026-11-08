@@ -1,5 +1,6 @@
 <?php $escape = static fn($value): string => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8'); ?>
-<div class="card"><div class="card-body">
+<div class="card">
+    <div class="card-header"><h2 class="card-title">Historial de envíos</h2></div><div class="card-body">
 <?php if ($items === []): ?><p class="text-center text-body-secondary py-4 mb-0">No hay envíos automáticos para mostrar.</p>
 <?php else: ?><div class="table-responsive"><table class="table table-hover align-middle">
 <thead><tr><th scope="col">Campaña</th><th scope="col">Origen</th><th scope="col">Fecha (UTC)</th><th scope="col">Destinatarios</th><th scope="col">Estado</th></tr></thead><tbody>

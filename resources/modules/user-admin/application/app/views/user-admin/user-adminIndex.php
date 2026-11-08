@@ -11,6 +11,7 @@ $canManage = !empty($moduleData['can_manage']);
         <input type="hidden" name="csrfTimestamp" value="<?= htmlspecialchars((string)($_SESSION['csrfTimestamp'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
     </form>
     <div class="pagetitle">
+        <?php $breadcrumbs = [['label' => 'Escritorio', 'url' => site_url . 'admin'], ['label' => 'Usuarios']]; include \GFrame\Modules\ModuleRuntime::file('views', 'admin-panel/parts/breadcrumbs.php', 'admin-panel'); ?>
         <div class="d-flex align-items-center flex-wrap">
         <h1>Usuarios</h1>
         <?php if (!empty($moduleData['can_create'])): ?>
@@ -19,6 +20,7 @@ $canManage = !empty($moduleData['can_manage']);
         </div>
     </div>
     <div class="card">
+    <div class="card-header"><h2 class="card-title">Filtrar usuarios</h2></div>
         <div class="card-body">
             <form id="userFilters" class="row g-3 align-items-end" method="get">
                 <div class="col-12 col-lg-7">

@@ -245,3 +245,14 @@
   --bs-btn-disabled-border-color: color-mix(in srgb, var(--bs-dark), white 25%);
 }
 
+/* Optional modifier; Bootstrap retains hover, focus and active states. */
+.btn-outline-subtle {
+  --bs-btn-bg: color-mix(in srgb, var(--bs-btn-color) 5%, transparent);
+  --bs-btn-disabled-bg: var(--bs-btn-bg);
+}
+
+.btn-outline-subtle:focus-visible {
+  outline: 2px solid var(--bs-btn-border-color);
+  outline-offset: 2px;
+}
+

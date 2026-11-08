@@ -77,9 +77,12 @@ El puente cubre botones rellenos `primary`, `secondary`, `success`, `info`, `war
 ```html
 <button type="submit" class="btn btn-primary">Guardar</button>
 <button type="button" class="btn btn-outline-primary">Enviar ahora</button>
+<button type="button" class="btn btn-outline-primary btn-outline-subtle">Confirmar</button>
 ```
 
 Selecciona la variante según la acción y las convenciones del proyecto. No añadas listeners para cambiar manualmente el color durante hover. Si necesitas una variante propia, define sus estados mediante CSS y las variables comunes, sin editar Bootstrap original.
+
+El modificador opcional `btn-outline-subtle` añade un fondo muy tenue a cualquier variante outline, conservando sus estados de interacción. Las tarjetas de contenido administrativo requieren una cabecera real; consulta el [contrato y los ejemplos del panel](panel-administrativo.md#tarjetas-con-cabecera-obligatoria).
 
 Cambiar un color de marca no actualiza automáticamente todas las variables RGB ni todas las utilidades compiladas de Bootstrap. Revisa también las utilidades y los estados que use tu proyecto; consulta [Bootstrap](bootstrap.md) para la integración distribuida.
 

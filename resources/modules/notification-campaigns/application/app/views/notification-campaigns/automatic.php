@@ -4,8 +4,12 @@ $base = rtrim((string)site_url, '/');
 $rules = (array)($data['data']['rules'] ?? []);
 ?>
 <div class="col-12" data-automatic-campaigns>
-    <div class="pagetitle"><div class="d-inline-block"><h1>Campañas automáticas</h1><span class="d-block">Avisos de cuenta por correo</span></div></div>
-    <div class="card"><div class="card-body"><div class="table-responsive">
+    <div class="pagetitle">
+        <?php $breadcrumbs = [['label' => 'Escritorio', 'url' => $base . '/admin'], ['label' => 'Campañas automáticas']]; include \GFrame\Modules\ModuleRuntime::file('views', 'admin-panel/parts/breadcrumbs.php', 'admin-panel'); ?>
+        <div class="d-inline-block"><h1>Campañas automáticas</h1><span class="d-block">Avisos de cuenta por correo</span></div>
+    </div>
+    <div class="card">
+    <div class="card-header"><h2 class="card-title">Reglas de envío</h2></div><div class="card-body"><div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
             <thead><tr><th scope="col">Campaña</th><th scope="col">Estado</th><th scope="col">No repetir durante</th><th scope="col" class="text-end">Acciones</th></tr></thead>
             <tbody>

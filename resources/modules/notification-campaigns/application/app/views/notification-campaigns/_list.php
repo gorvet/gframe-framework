@@ -4,7 +4,8 @@ $canManage = $canManage ?? false;
 $base = rtrim((string)site_url, '/');
 $escape = static fn($value): string => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 ?>
-<div class="card"><div class="card-body">
+<div class="card">
+    <div class="card-header"><h2 class="card-title">Campañas</h2></div><div class="card-body">
 <?php if ($campaigns === []): ?>
     <p class="text-center text-body-secondary py-4 mb-0">No hay campañas para mostrar.</p>
 <?php else: ?>

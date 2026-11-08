@@ -100,6 +100,7 @@ final class AutomaticCampaignsTest extends TestCase
     public function testSeparateViewEscapesContentAndUsesRightAlignedSaveActions(): void
     {
         define('site_url', 'https://example.test/');
+        \GFrame\Modules\ModuleRuntime::initialize(\GFrame\Modules\ModuleCatalog::frameworkDefault(), ['notification-campaigns', 'admin-panel'], dirname(__DIR__));
         $data = ['data' => ['rules' => [['rule_key' => 'account_suspended', 'name' => 'Cuenta suspendida', 'description' => 'Aviso', 'title' => '<script>', 'message' => '<img>', 'is_active' => 1]]]];
         ob_start();
         include dirname(__DIR__) . '/resources/modules/notification-campaigns/application/app/views/notification-campaigns/automatic.php';

@@ -15,12 +15,17 @@ $deactivationMessage = $policy ? 'Perderás el acceso inmediatamente. La cuenta 
             Debes cambiar tu contraseña antes de continuar.
         </div>
     <?php endif; ?>
-            <div class="pagetitle"><h1>Cuenta y seguridad</h1></div>
+    <div class="pagetitle">
+        <?php if (\GFrame\Modules\ModuleRuntime::has('admin-panel')): ?>
+            <?php $breadcrumbs = [['label' => 'Escritorio', 'url' => site_url . 'admin'], ['label' => 'Cuenta y seguridad']]; include \GFrame\Modules\ModuleRuntime::file('views', 'admin-panel/parts/breadcrumbs.php', 'admin-panel'); ?>
+        <?php endif; ?>
+        <h1>Cuenta y seguridad</h1>
+    </div>
 
             <div class="row g-4 mt-1">
                 <div class="col-12 col-lg-6">
                     <div class="card h-100">
-                        <div class="card-header"><strong>Información de la cuenta</strong></div>
+                        <div class="card-header"><h2 class="card-title">Información de la cuenta</h2></div>
                         <div class="card-body">
                             <span class="small text-body-secondary d-block">Correo electrónico</span>
                             <strong class="d-block mb-3"><?= htmlspecialchars((string)($account['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?></strong>
@@ -32,7 +37,7 @@ $deactivationMessage = $policy ? 'Perderás el acceso inmediatamente. La cuenta 
 
                 <div class="col-12 col-lg-6">
                     <div class="card h-100">
-                        <div class="card-header"><strong>Cambiar contraseña</strong></div>
+                        <div class="card-header"><h2 class="card-title">Cambiar contraseña</h2></div>
                         <div class="card-body">
                             <form id="account-password-form" class="needs-validation" autocomplete="off" data-account-email="<?= htmlspecialchars((string)($account['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?>" novalidate>
                                 <div class="mb-3">
@@ -59,7 +64,7 @@ $deactivationMessage = $policy ? 'Perderás el acceso inmediatamente. La cuenta 
                 <?php if ($role !== 'superadministrator'): ?>
                     <div class="col-12">
                         <div class="card border-danger">
-                            <div class="card-header text-danger"><strong>Desactivar cuenta</strong></div>
+                            <div class="card-header text-danger"><h2 class="card-title">Desactivar cuenta</h2></div>
                             <div class="card-body">
                                 <p><?= htmlspecialchars($deactivationMessage, ENT_QUOTES, 'UTF-8') ?></p>
                                 <div class="d-flex justify-content-end"><button class="btn btn-danger" id="account-deactivate-button" type="button" data-confirm-message="<?= htmlspecialchars($deactivationMessage, ENT_QUOTES, 'UTF-8') ?>">Desactivar mi cuenta</button></div>

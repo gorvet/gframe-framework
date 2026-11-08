@@ -23,6 +23,14 @@ Typical admin screens keep this order:
 
 Keep hierarchy readable and avoid deeply nested wrappers.
 
+### Migas de pan y tarjetas
+
+Las migas de pan son opcionales y van al inicio de `.pagetitle`, antes del título y sus acciones. Usa el parcial `admin-panel/parts/breadcrumbs.php` mediante `ModuleRuntime::file('views', ..., 'admin-panel')`, con `$breadcrumbs` como lista de `['label' => ..., 'url' => ...]`. El último elemento representa la pantalla actual y no lleva enlace. Define la jerarquía explícitamente; no la deduzcas de segmentos de URL ni añadas destinos sin permiso. El parcial escapa etiquetas y enlaces. Consulta `docs/panel-administrativo.md` para el ejemplo completo.
+
+Las tarjetas de contenido de administración deben tener un `.card-header` como hijo directo de `.card`, con el título semántico `h2.card-title` dentro; después va `.card-body`. Este contrato también se aplica a filtros, formularios, listados y estados vacíos. No coloques el título de la tarjeta dentro de `.card-body` ni simules una cabecera coloreando un `h2` del cuerpo. Las subsecciones del contenido conservan sus propios encabezados. Las miniaturas de medios son elementos de selección, no paneles de contenido.
+
+El módulo administrativo aporta el fondo tenue de `.card-header` usando la paleta existente, para claro y oscuro. Conserva los colores explícitos de estado. Para botones outline con fondo tenue, añade el modificador opcional `.btn-outline-subtle` a `.btn.btn-outline-primary` u otra variante outline; no reemplaces las variantes Bootstrap existentes ni sus estados interactivos.
+
 Supporting text is optional: add a subtitle only when it provides useful information, never merely to fill the title area. For Notifications, summaries open the server-rendered detail modal through the protected AJAX endpoint; keep read-state changes CSRF-protected and row padding inside the highlighted background.
 
 ## Mandatory reference and acceptance gate

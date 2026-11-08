@@ -6,6 +6,7 @@ $statusClasses = ['verify' => 'success', 'unverify' => 'warning', 'disabled' => 
 $currentUserID = (int)($_SESSION['auth']['id'] ?? 0);
 ?>
 <div class="card mt-3">
+    <div class="card-header"><h2 class="card-title">Usuarios</h2></div>
     <div class="card-body">
         <?php if ($users === []): ?>
             <div class="p-4 text-muted">No se encontraron usuarios.</div>

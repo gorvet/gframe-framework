@@ -24,6 +24,7 @@ Crea el controlador `app/controllers/reportes/ReportController.php` y la vista `
 <div class="col-12">
     <div class="pagetitle"><h1>Reportes</h1></div>
     <div class="card">
+        <div class="card-header"><h2 class="card-title">Resultados del reporte</h2></div>
         <div class="card-body pt-3">Contenido del reporte.</div>
     </div>
 </div>
@@ -98,6 +99,57 @@ Copia el original correspondiente si necesitas partir de su estructura. Sin pers
 Los módulos pueden aportar acciones en `parts/header-actions/` y sus recursos en `app/views/templates/meta/admin/`. La campana de Notificaciones aparece solo cuando se instala ese módulo.
 
 ## Estilos y botones
+
+### Migas de pan en el título
+
+Dentro de `.pagetitle`, incluye el parcial antes del título. La jerarquía se declara explícitamente con etiquetas y enlaces; no se calcula a partir de la URL.
+
+```php
+<div class="pagetitle">
+    <?php
+    $base = rtrim((string)site_url, '/');
+    $breadcrumbs = [
+        ['label' => 'Escritorio', 'url' => $base . '/admin'],
+        ['label' => 'Reservas', 'url' => $base . '/admin/reservas'],
+        ['label' => 'Detalle de reserva'],
+    ];
+    include \GFrame\Modules\ModuleRuntime::file('views', 'admin-panel/parts/breadcrumbs.php', 'admin-panel');
+    ?>
+    <div class="d-flex align-items-center flex-wrap">
+        <h1>Detalle de reserva</h1>
+    </div>
+</div>
+```
+
+El último elemento se muestra como pantalla actual, sin enlace y con `aria-current="page"`. Una lista vacía no produce navegación. Las etiquetas se imprimen como texto escapado y solo se admiten enlaces HTTP, HTTPS o relativos sin caracteres de control. Usa destinos que el usuario pueda visitar. El parcial puede personalizarse en `app/views/admin-panel/parts/breadcrumbs.php`, conservando su contrato accesible.
+
+### Tarjetas con cabecera obligatoria
+
+Las tarjetas de contenido administrativo, incluidos formularios, filtros, listados y estados vacíos, deben usar una cabecera real. El título va en `.card-header`, antes de `.card-body`. Las miniaturas de medios son elementos de selección y conservan su composición propia.
+
+```html
+<div class="card mb-4">
+    <div class="card-header">
+        <h2 class="card-title">Capturas de pago</h2>
+    </div>
+    <div class="card-body">
+        <p class="mb-0">Sin capturas adjuntas.</p>
+    </div>
+</div>
+```
+
+El panel aplica un fondo primario extremadamente tenue a la cabecera en claro y oscuro. Al adaptar una vista anterior, mueve su título desde el cuerpo a la cabecera; no dupliques el título ni simules esa estructura con CSS. Los encabezados de subsecciones permanecen dentro del contenido. Las clases explícitas de estado o fondo conservan su prioridad.
+
+### Botones outline con fondo tenue
+
+Añade `btn-outline-subtle` junto a la variante outline que necesites:
+
+```html
+<button type="button" class="btn btn-outline-primary btn-outline-subtle">Confirmar reserva</button>
+<button type="button" class="btn btn-outline-danger btn-outline-subtle">Cancelar reserva</button>
+```
+
+El modificador aplica el color del botón con un 5 % de opacidad sobre la superficie existente. Se distribuye en `public/css/bootstrap-buttons-compat.css`, ya cargado por la plantilla administrativa. Conserva el borde y los estados hover, activo y deshabilitado de Bootstrap, con un contorno visible para el foco de teclado. Los botones que no incluyen el modificador conservan su aspecto.
 
 Personaliza colores, tipografía, bordes y sombras en `public/css/variables.css`. Registra el CSS administrativo propio después de los recursos compartidos. No edites los originales dentro de Composer.
 

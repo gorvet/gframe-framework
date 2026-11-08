@@ -9,8 +9,12 @@ $base = rtrim((string)site_url, '/');
 $escape = static fn($value): string => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 ?>
 <div class="col-12" data-campaigns-root>
-    <div class="pagetitle"><h1><?= $editing ? 'Editar campaña' : 'Nueva campaña' ?></h1></div>
-    <div class="card"><div class="card-body">
+    <div class="pagetitle">
+        <?php $breadcrumbs = [['label' => 'Escritorio', 'url' => $base . '/admin'], ['label' => 'Campañas', 'url' => $base . '/admin/notifications/campaigns'], ['label' => $editing ? 'Editar campaña' : 'Nueva campaña']]; include \GFrame\Modules\ModuleRuntime::file('views', 'admin-panel/parts/breadcrumbs.php', 'admin-panel'); ?>
+        <h1><?= $editing ? 'Editar campaña' : 'Nueva campaña' ?></h1>
+    </div>
+    <div class="card">
+    <div class="card-header"><h2 class="card-title">Datos de la campaña</h2></div><div class="card-body">
         <form class="needs-validation" data-campaign-form data-editing="<?= $editing ? '1' : '0' ?>" data-save-url="<?= $escape($base . '/ajax/admin/notifications/campaigns/' . ($editing ? 'update' : 'create')) ?>" data-return-url="<?= $escape($base . '/admin/notifications/campaigns') ?>" novalidate>
             <?php if ($editing): ?><input type="hidden" name="campaign_id" value="<?= (int)$campaign['campaign_id'] ?>"><?php endif; ?>
             <div class="row g-3">

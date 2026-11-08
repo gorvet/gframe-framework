@@ -45,6 +45,39 @@ body.tpl-admin {
   padding: 10px 20px;
 }
 
+.pagetitle .admin-breadcrumbs .breadcrumb {
+  --bs-breadcrumb-divider: '›';
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.admin-breadcrumbs .breadcrumb-item {
+  overflow-wrap: anywhere;
+}
+
+.admin-breadcrumbs a {
+  text-decoration: none;
+}
+
+.admin-breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.admin-breadcrumbs a:focus-visible {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 2px;
+}
+
+.tpl-admin .card {
+  --bs-card-cap-bg: rgba(var(--bs-primary-rgb), 0.035);
+}
+
+.tpl-admin .card-header > .card-title {
+  margin-bottom: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 
 /* Card */
  

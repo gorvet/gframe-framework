@@ -78,7 +78,7 @@ final class ModuleCatalogTest extends TestCase
         $modules = ModuleCatalog::frameworkDefault()->resolve(['alerts']);
 
         self::assertSame(
-            ['bootstrap', 'jquery', 'sweetalert2', 'gframe-icons', 'alerts'],
+            ['bootstrap', 'jquery', 'sweetalert2', 'bootstrap-icons', 'gframe-icons', 'alerts'],
             array_column($modules, 'name')
         );
     }

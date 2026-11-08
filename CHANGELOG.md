@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 5.3.0 — 2026-11-08
+
+- Administración: migas de pan reutilizables dentro del bloque de título, cabeceras obligatorias en tarjetas de contenido con fondo tenue y modificador opcional `btn-outline-subtle` que conserva los estados de Bootstrap.
+- Selector de medios: navegación junto al cierre del modal y retirada de los botones manuales de atributos, conservando el guardado automático.
+
 ## 5.2.1 — 2026-11-07
 
 - Autenticación: recuperación de formularios con sesión de invitado o token CSRF caducado, con un único reintento y un mensaje visible si falla. Se evitan los toasts vacíos posteriores a una navegación gestionada por `successError`.

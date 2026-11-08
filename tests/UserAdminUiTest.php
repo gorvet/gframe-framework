@@ -87,7 +87,8 @@ final class UserAdminUiTest extends TestCase
     #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
     public function testListEscapesDataAndProtectsSelfAndSuperadministrator(): void
     {
-        \GFrame\Modules\ModuleRuntime::initialize(\GFrame\Modules\ModuleCatalog::frameworkDefault(), ['user-admin'], dirname(__DIR__));
+        define('site_url', 'https://example.test/subproject/');
+        \GFrame\Modules\ModuleRuntime::initialize(\GFrame\Modules\ModuleCatalog::frameworkDefault(), ['user-admin', 'admin-panel'], dirname(__DIR__));
         $previousSession = $_SESSION ?? [];
         $_SESSION['auth']['id'] = 2;
         $data = ['data' => [
