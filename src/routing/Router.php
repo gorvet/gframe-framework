@@ -391,7 +391,7 @@ private function getCurrentURL() {
 
     $base = dirname($_SERVER['SCRIPT_NAME']);
     $uri  = substr($_SERVER['REQUEST_URI'], strlen($base));
-    $segments = explode('/', trim(parse_url($uri, PHP_URL_PATH), '/'));
+    $segments = explode('/', trim((string)parse_url($uri, PHP_URL_PATH), '/'));
 
     $lang = $defaultLang;
     if (in_array($segments[0], $supportedLangs)) {
@@ -694,7 +694,7 @@ private function buildErrorRouteParams(string $errorCode, string $infoMsg = '', 
 
 private function detectIntendedType(): string {
     // 1) Saca el path relativo (sin dominio ni query, y sin el base del script)
-    $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+    $path = (string)parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
     $base = dirname($_SERVER['SCRIPT_NAME'] ?? '') ?: '';
     $rel  = ltrim(substr($path, strlen($base)), '/'); // p.ej. "es/ajax/login" o "ajax/login"
 

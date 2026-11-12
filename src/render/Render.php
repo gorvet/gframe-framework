@@ -326,7 +326,7 @@ class Render {
 
         $base = dirname($_SERVER['SCRIPT_NAME']);
         $uri = substr($_SERVER['REQUEST_URI'], strlen($base));
-        $segments = explode('/', trim(parse_url($uri, PHP_URL_PATH), '/'));
+        $segments = explode('/', trim((string)parse_url($uri, PHP_URL_PATH), '/'));
 
         $templateName = $routeParams['templateName'] ?? '';
         $viewName = $routeParams['actionName'] ?? '';

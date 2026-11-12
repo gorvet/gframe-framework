@@ -1,5 +1,9 @@
 # Registro de cambios
 
+## Sin publicar
+
+- Compatibilidad PHP: normalización de rutas ausentes antes de segmentar URL en Router y Render, y de columnas nulas en `ORM::select()`, sin advertencias por pasar `null` a funciones de cadenas.
+
 ## 5.3.0 — 2026-11-08
 
 - Administración: migas de pan reutilizables dentro del bloque de título, cabeceras obligatorias en tarjetas de contenido con fondo tenue y modificador opcional `btn-outline-subtle` que conserva los estados de Bootstrap.

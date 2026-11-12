@@ -323,7 +323,7 @@ abstract class ORM {
         return $this;
     }
     // Limpieza opcional (por si alguien pone espacios extra)
-    $columns = array_map('trim', $columns);
+    $columns = array_map(static fn($column) => trim($column ?? ''), $columns);
 
     $this->select = implode(', ', $columns);
     return $this;
