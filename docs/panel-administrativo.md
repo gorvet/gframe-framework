@@ -6,6 +6,8 @@
 
 `admin-panel` proporciona la plantilla `admin`, el escritorio `/admin`, la barra superior, el menú lateral y el cambio de tema. Se incluye en los perfiles `managed`, `intranet` y `saas`.
 
+La barra lateral conserva su posición de desplazamiento al recargar o cambiar de página. La posición se guarda en `sessionStorage`, por pestaña y ruta base de la aplicación. Si el navegador bloquea ese almacenamiento, el menú sigue funcionando sin guardar la posición.
+
 ## Crear una pantalla administrativa
 
 Añade una ruta a `config/routes/routes_web.php`:
