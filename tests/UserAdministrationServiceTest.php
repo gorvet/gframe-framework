@@ -10,6 +10,18 @@ use PHPUnit\Framework\TestCase;
 
 final class UserAdministrationServiceTest extends TestCase
 {
+    public function testAdminCannotDeleteOrDemoteSuperadministrator(): void
+    {
+        $users = new InMemoryUserAdministrationRepository();
+        $roles = new InMemoryRoleAdministrationRepository();
+        $roles->roles[3]['slug'] = 'admin';
+        $service = new UserAdministrationService($users, $roles);
+        self::assertSame('protected_user', $service->moderate(3, 1, 'delete')['code']);
+        self::assertSame('protected_user', $service->assignRole(3, 1, 4)['code']);
+        self::assertSame('superadministrator', $users->users[1]['role']);
+        self::assertSame(1, $users->users[1]['role_id']);
+    }
+
     public function testModerationTransitionsAndProtectedIdentities(): void
     {
         $users = new InMemoryUserAdministrationRepository();
@@ -162,7 +174,7 @@ final class FailingUserAdministrationRepository extends InMemoryUserAdministrati
 
 final class InMemoryRoleAdministrationRepository implements RoleAdministrationRepository
 {
-    private array $roles = [
+    public array $roles = [
         1 => ['role_id' => 1, 'slug' => 'superadministrator', 'name' => 'Superadministrador'],
         2 => ['role_id' => 2, 'slug' => 'viewer', 'name' => 'Consulta'],
         3 => ['role_id' => 3, 'slug' => 'manager', 'name' => 'Gestor'],

@@ -496,7 +496,7 @@ private function checkPermission($permission, $routeParams): array {
             ]];
         }
 
-        if (!$this->usesTenantPermissions()) {
+        if (!$this->usesTenantPermissions() || !empty($resolvedRole['data']['global_scope'])) {
             $authorization = $this->rolePermissionService->authorize($userId, $module . '.' . $action);
             if (($authorization['status'] ?? '') !== 'success') {
                 return $authorization;

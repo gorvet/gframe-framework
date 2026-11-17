@@ -3,6 +3,7 @@
 namespace GFrame\Auth;
 
 use Exception;
+use GFrame\Config\ConfigRepository;
 use GFrame\Session\ActiveSessionRegistry;
 use GFrame\Session\SessionRuntime;
 
@@ -23,6 +24,16 @@ final class RolePermissionService
         }
 
         try {
+            if ($tenantID > 0) {
+                $global = $this->sessionAuthorization($userID)
+                    ?? $this->roles->authorizationForUser($userID);
+                if ($global !== null && $this->hasGlobalScope($global)) {
+                    if (!empty($global['bypass'])) return $this->allowed($global, true);
+                    return in_array($permission, (array)($global['permissions'] ?? []), true)
+                        ? $this->allowed($global)
+                        : $this->denied();
+                }
+            }
             $cached = $this->sessionAuthorization($userID, max(0, $tenantID));
             if ($cached !== null) {
                 if (!empty($cached['bypass'])) return $this->allowed($cached, true);
@@ -259,6 +270,18 @@ final class RolePermissionService
         return preg_match('/^[a-z0-9]+(?:[._-][a-z0-9]+)*$/', $slug) === 1 ? $slug : '';
     }
 
+    private function hasGlobalScope(array $role): bool
+    {
+        $slug = $this->normalizeSlug((string)($role['slug'] ?? $role['role'] ?? ''));
+        if ($slug === SystemRole::SUPERADMINISTRATOR) return true;
+        $roles = ConfigRepository::get('auth.global_roles', []);
+        if ($slug === '' || !is_array($roles)) return false;
+        foreach ($roles as $candidate) {
+            if (is_string($candidate) && $this->normalizeSlug($candidate) === $slug) return true;
+        }
+        return false;
+    }
+
     private function allowed(array $role, bool $bypass = false): array
     {
         return [
@@ -268,6 +291,7 @@ final class RolePermissionService
                 'role' => (string)($role['slug'] ?? $role['role'] ?? ''),
                 'is_system' => !empty($role['is_system']),
                 'bypass' => $bypass,
+                'global_scope' => $this->hasGlobalScope($role),
             ],
         ];
     }

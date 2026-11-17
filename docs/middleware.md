@@ -147,6 +147,8 @@ Los scopes se entregan como contexto; no convierten automáticamente cualquier a
 
 Sin configuración de tenancy, `can:*` comprueba permisos globales. Con `TENANT` y `TENANT_TABLE` definidos conjuntamente, comprueba el tenant solicitado. Definir solo uno es una configuración inválida.
 
+Los roles globales declarados en `auth.global_roles` usan sus permisos globales también con tenancy activa, sin exigir membresía ni selección de tenant. No tienen bypass total: cada capacidad debe estar concedida. El superadministrador conserva su bypass. Consulta [Administradores de plataforma](permisos.md#administradores-de-plataforma) para configurar el alcance y sus límites.
+
 La búsqueda del identificador revisa parámetros de ruta, POST y REQUEST, usando la clave configurada y después `tenant_id`. Encontrar un ID no autoriza al usuario: el servicio de permisos debe verificar la membresía y el permiso efectivos.
 
 La aplicación debe conservar el aislamiento en sus consultas y políticas. El middleware no añade filtros de tenant automáticamente al ORM. Consulta [Permisos](permisos.md) para configuración y membresías.

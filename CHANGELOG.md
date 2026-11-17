@@ -2,6 +2,9 @@
 
 ## Sin publicar
 
+## 5.4.0 — 2026-11-17
+
+- Permisos: `auth.global_roles` permite administrar la plataforma con tenancy activa usando las capacidades globales asignadas, sin membresía ni bypass total. Se conserva la protección del superadministrador.
 - Panel administrativo: conserva la posición de desplazamiento de la barra lateral al recargar o cambiar de página, por pestaña y ruta base de la aplicación.
 - Compatibilidad PHP: normalización de rutas ausentes antes de segmentar URL en Router y Render, y de columnas nulas en `ORM::select()`, sin advertencias por pasar `null` a funciones de cadenas.
 

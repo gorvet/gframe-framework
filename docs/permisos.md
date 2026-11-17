@@ -60,7 +60,17 @@ Route::get('articulos', 'articles/ArticlesController@index')
 
 `auth` exige una identidad autenticada; `can:*` exige la capacidad efectiva. `admin` comprueba acceso administrativo mediante `admin.access`, con bypass para el superadministrador. Ocultar un enlace o botón en la vista no protege su endpoint: aplica la autorización también a cada acción AJAX y a sus operaciones de modificación.
 
-En modo tenant, `can:*` resuelve el tenant mediante la clave configurada y los parámetros de la petición. Comprueba su membresía activa. El controlador y el modelo deben filtrar además los registros por ese mismo tenant: tener permiso de edición en un tenant no autoriza modificar un registro de otro. Consulta [Middleware](middleware.md) para la configuración y los canales.
+En modo tenant, `can:*` resuelve el tenant mediante la clave configurada y los parámetros de la petición. Comprueba su membresía activa, salvo para los roles globales configurados a continuación. El controlador y el modelo deben filtrar además los registros por ese mismo tenant: tener permiso de edición en un tenant no autoriza modificar un registro de otro. Consulta [Middleware](middleware.md) para la configuración y los canales.
+
+### Administradores de plataforma
+
+En `config/app.php`, configura `'auth' => ['global_roles' => ['admin']]` para que el rol global `admin`, asignado en `users.role_id`, pueda actuar sin membresía ni selección de tenant. El valor predeterminado es `[]`; cada aplicación declara sus roles de plataforma. Esta lista no crea roles ni concede capacidades. Define sus permisos en `config/Permissions.php` y asigna el rol al usuario por el flujo administrativo.
+
+Cada administrador necesita la capacidad solicitada, por ejemplo `users.view`, y `admin.access` para entrar en rutas que usen el middleware `admin`. Sus excepciones globales en `users.permission_overrides_json` también se aplican. Los roles de membresía `owner` o `gestor` no adquieren alcance global por pertenecer a un tenant.
+
+`RolePermissionService::role()` devuelve `data.global_scope` para identificar este alcance y mantiene `data.bypass` en `false` para los administradores ordinarios. `authorize()` usa sus permisos globales incluso si recibe un tenant explícito; un permiso global denegado no se sustituye por un permiso de membresía. El superadministrador conserva el bypass total y la protección contra borrado o cambio de rol. No amplíes `isSuperadministratorRole` para identificar administradores de plataforma.
+
+El alcance global autoriza acciones; no selecciona un tenant ni modifica las consultas de negocio. Para operar sobre un bot u otro recurso concreto, el controlador debe identificarlo y mantener el filtro correspondiente. Los módulos que exigen un tenant activo conservan esa exigencia.
 
 ### Comprobar una capacidad en un servicio
 

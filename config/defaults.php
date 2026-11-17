@@ -61,6 +61,7 @@ return [
         ],
     ],
     'auth' => [
+        'global_roles' => [],
         'rate_limit' => [
             'driver' => 'database',
             'connection' => null,

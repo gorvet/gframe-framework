@@ -39,6 +39,8 @@ Prefer existing services for these mutations. Custom SQL must preserve the same 
 
 `can:*` uses global permissions when `TENANT` and `TENANT_TABLE` are absent, and tenant permissions when both are configured. Defining just one is invalid when the tenant mode is evaluated. The protected superadministrator bypass is handled before ordinary tenant permission resolution; it does not replace a module's scope validation.
 
+Global user roles listed in `auth.global_roles` use their global permissions and user overrides even with tenancy enabled, without requiring a membership. `RolePermissionService::authorize()` also uses this global authorization when a tenant ID is supplied; a denied global permission does not fall back to membership permissions. This is platform scope, not a bypass or tenant selection. Ordinary roles retain active-membership requirements. The default list is empty.
+
 `TenantContextResolver::resolve($params)` inspects route parameters, POST, GET, REQUEST, the session root, normalized auth data and the legacy `tenantID` session key. It recognizes the configured key and `tenant_id`; `project_id` is recognized only when it is the configured key. Present IDs must be positive integers or decimal strings accepted by the resolver and must all agree. Missing, invalid or conflicting identities return `0`.
 
 `TenantContextResolver::active($session)` additionally requires an identity already in session: it returns `null` when absent and throws on a mismatch. Multimedia uses this method for its tenant scope. Do not claim every module uses it; inspect each module's current scope path.

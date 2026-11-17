@@ -52,6 +52,7 @@ For new symbols or a naming review, read [references/naming-conventions.md](refe
 - Middleware is the first-class place for auth, guest, admin, tenant, and `can:*` authorization checks.
 - `can:*` works globally when tenancy is not configured and requires tenant context only when both the tenant key and table are configured.
 - The protected `superadministrator` role bypasses permission checks. Roles with `admin.access` remain subordinate and do not become superadministrators.
+- `auth.global_roles` grants platform scope to configured global user roles while retaining their assigned global permissions and overrides. It does not confer the superadministrator bypass or select a tenant for business operations.
 - Tenant authorization requires an explicit active role assignment; ownership alone does not create permission rows.
 - Do not move framework permission behavior into controllers or models unless the change is explicitly framework-level.
 - Keep RouteBuilder and Render inference compatible unless the task is explicitly about changing that inference.
