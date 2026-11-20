@@ -2,6 +2,8 @@
 
 ## Sin publicar
 
+- Panel administrativo: limita a 5 px el desplazamiento de los enlaces principales de la barra lateral al pasar el ratón, conservando la sangría normal de 10 px.
+
 ## 5.4.0 — 2026-11-17
 
 - Permisos: `auth.global_roles` permite administrar la plataforma con tenancy activa usando las capacidades globales asignadas, sin membresía ni bypass total. Se conserva la protección del superadministrador.

@@ -433,7 +433,7 @@ transition: all 0.3s;
 }
 
 .sidebar-nav .nav-item:hover a{
-padding-left: 35px;
+padding-left: 15px;
 }
 
 .toggle-sidebar .sidebar-nav .nav-item:hover a{

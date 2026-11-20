@@ -8,6 +8,8 @@
 
 La barra lateral conserva su posición de desplazamiento al recargar o cambiar de página. La posición se guarda en `sessionStorage`, por pestaña y ruta base de la aplicación. Si el navegador bloquea ese almacenamiento, el menú sigue funcionando sin guardar la posición.
 
+Con el menú expandido, los enlaces principales mantienen una sangría de 10 px que aumenta a 15 px al pasar el ratón, para evitar un desplazamiento excesivo del texto y los iconos.
+
 ## Crear una pantalla administrativa
 
 Añade una ruta a `config/routes/routes_web.php`:
