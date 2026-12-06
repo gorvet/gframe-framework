@@ -127,6 +127,8 @@ Dentro de `.pagetitle`, incluye el parcial antes del título. La jerarquía se d
 
 El último elemento se muestra como pantalla actual, sin enlace y con `aria-current="page"`. Una lista vacía no produce navegación. Las etiquetas se imprimen como texto escapado y solo se admiten enlaces HTTP, HTTPS o relativos sin caracteres de control. Usa destinos que el usuario pueda visitar. El parcial puede personalizarse en `app/views/admin-panel/parts/breadcrumbs.php`, conservando su contrato accesible.
 
+Junto al título van las acciones principales y secundarias de la vista, como crear o exportar. El regreso se resuelve con las migas de pan o la barra lateral.
+
 ### Tarjetas con cabecera obligatoria
 
 Las tarjetas de contenido administrativo, incluidos formularios, filtros, listados y estados vacíos, deben usar una cabecera real. El título va en `.card-header`, antes de `.card-body`. Las miniaturas de medios son elementos de selección y conservan su composición propia.

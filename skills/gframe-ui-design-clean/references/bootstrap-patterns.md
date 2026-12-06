@@ -42,7 +42,7 @@ For GFrame admin title/actions, cards, forms and acceptance details, follow the 
 
 ## Navigation and Sidebars
 
-- Sidebar links should look navigable without competing with section titles.
+- Sidebar links should look navigable without competing with section titles. When the menu serves as a component index, expose each page directly under a meaningful group heading.
 - Keep active state, hover, focus, and visited context clear.
 - Sticky sidebars need a safe top offset, a height limit when appropriate, and a non-sticky small-screen fallback.
 - Preserve the existing mobile navigation mechanism. Bootstrap offcanvas is an option when the task needs that pattern, not a requirement to replace the current admin sidebar or public menu. Do not let two controllers manage the same menu.
@@ -52,7 +52,7 @@ For GFrame admin title/actions, cards, forms and acceptance details, follow the 
 - Use a modal for a focused interruption that must be resolved before continuing, not as a substitute for every detail page.
 - Use toasts for non-blocking confirmations and inline alerts for feedback tied to the current form or section.
 - In GFrame module flows, use the existing feedback helpers and preserve exact backend response codes; changing visual hierarchy does not change error semantics.
-- Preserve focus on open and return it on close. Avoid nested modals.
+- Preserve focus on open and return it on close. Avoid nested modals. For animated offcanvas panels, verify opening and closing in the approved direction and respect the reduced-motion preference.
 - For asynchronous replacement, retain delegated actions and a usable focus position. Check the real interaction rather than assuming Bootstrap or a PHP partial alone guarantees focus restoration.
 
 ## Visual Decisions

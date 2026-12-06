@@ -2,7 +2,10 @@
 
 ## Sin publicar
 
+## 5.4.1 — 2026-12-06
+
 - Panel administrativo: limita a 5 px el desplazamiento de los enlaces principales de la barra lateral al pasar el ratón, conservando la sangría normal de 10 px.
+- Guía de interfaz: aclara la jerarquía de acciones, la navegación de regreso, los filtros, las variantes responsivas y el uso de plantillas independientes de acceso y error.
 
 ## 5.4.0 — 2026-11-17
 

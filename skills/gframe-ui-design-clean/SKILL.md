@@ -56,6 +56,11 @@ Use this skill to decide hierarchy and usability; keep technical view convention
 - Reuse existing card radius, typography, button hierarchy, form sizing, sidebar treatment, hero rhythm, and content widths.
 - Preserve the existing theme selector, persistence and controller. Inspect loaded Bootstrap variables and module styles before adding tokens or another theme layer; use the canonical frontend asset rules for their locations.
 
+## Referencias visuales y reutilización
+
+- Coteja cada patrón con la vista aprobada del proyecto y los componentes de la versión efectiva de GFrame. En una galería conserva una muestra por estructura y añade variantes cuando cambien la jerarquía, la interacción o la adaptación a pantalla. Las pantallas de ejemplo y sus datos ilustran decisiones visuales; verifica por separado qué capacidades están disponibles en el proyecto.
+- Reutiliza las clases y variables semánticas de Bootstrap y del proyecto para colores y estado. Para un icono dentro de un fondo de estado sólido, usa un contenedor circular de ancho y alto iguales y un icono con contraste suficiente. En las alertas de la guía, el icono es blanco sobre ese fondo y toma el color semántico cuando aparece sin fondo. Mantén la separación entre el título y el contenido y alinea el cierre de forma que el texto conserve su propio espacio.
+
 ## Interaction and Content
 
 - Make the primary action obvious and limit competing button emphasis.

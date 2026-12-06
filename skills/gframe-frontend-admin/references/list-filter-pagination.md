@@ -25,6 +25,12 @@ List action-menu triggers use `btn btn-outline-secondary btn-list-actions btn-sm
 
 This keeps list markup in PHP views and prevents JS from embedding large HTML templates.
 
+## Filtros y listados adaptables
+
+Según la estructura de la vista, ubica los filtros en la misma tarjeta del listado o en una tarjeta independiente antes de los resultados. Ajusta el ancho de cada campo al contenido esperado. Para aplicar los filtros usa la variante outline primaria y para restablecerlos usa la variante outline secundaria con la etiqueta «Limpiar». El modificador opcional `btn-outline-subtle` conserva el tratamiento del panel.
+
+Para tablas anchas, decide qué necesita consultar el usuario en móvil. Puedes mantener el desplazamiento horizontal, fijar la columna identificadora o apilar cada fila con etiquetas visibles conservando la semántica de tabla. En listados con selección múltiple, muestra el recuento y las acciones por lote cuando haya selección. Define si la selección se limita a la página actual o abarca el conjunto filtrado y verifica ese alcance al cambiar filtros o página.
+
 ## Pagination Pattern
 
 The matching package's `docs/orm.md` explains data/count/page calculation; `docs/helpers-php.md` explains `PaginationHelper::render`; `docs/frontend-core.md` explains AJAX and `creaPaginacion`. Read those guides for the chosen mechanism instead of creating another paginator.
@@ -35,7 +41,7 @@ The matching package's `docs/orm.md` explains data/count/page calculation; `docs
 
 Both helpers can render one-page controls unless the caller guards them. With zero pages, the JS helper returns before clearing previous markup; clear/hide the owned container when appropriate. Fixed IDs/global callback support one such listing per screen; independent listings need their own established container controllers. Never use this helper to infer server authorization or relevance across records not loaded.
 
-Common admin pagination uses backend-rendered controls plus JS handlers.
+Common admin pagination uses backend-rendered controls plus JS handlers. Coloca la paginación junto al listado: a la derecha en la vista administrativa y centrada al pie cuando corresponda al diseño público o editorial. Conserva los controles y las elipsis del paginador nativo.
 
 Render controls only when the real filtered `meta.total_pages > 1`. Empty lists and single-page lists must not show pagination, a disabled single-page bar, or substitute controls. Reuse the approved admin list markup rather than inventing another pagination style. Verify zero results, one page and multiple pages on both initial render and AJAX replacement, including filters that reduce the result to one page.
 

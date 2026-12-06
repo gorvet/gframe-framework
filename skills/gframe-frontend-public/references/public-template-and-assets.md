@@ -12,6 +12,8 @@ These are examples, not a requirement that every project ship both home and slug
 
 Keep the view body focused on page content and let the template wrap the shared structure.
 
+Para una galería de interfaz, muestra inicio de sesión, registro, recuperación, segundo factor, errores y mantenimiento como páginas navegables independientes con su plantilla efectiva. Presenta los flujos de autenticación con Auth UI y las páginas de error mediante su módulo cuando estén disponibles. En pantallas como Próximamente, centra el campo de correo y sitúa su acción debajo, en la misma columna visual.
+
 ## Asset Registration
 
 The skeleton provides `public/js/app/home/mngnoadmin.js` in home group meta. In this repository, edit its original under `resources/skeleton/public/js/app/home/` only for an authorized framework change. In an application, edit the application's copy. For runtime modules, follow manifest asset sources and targets rather than assuming the home paths.

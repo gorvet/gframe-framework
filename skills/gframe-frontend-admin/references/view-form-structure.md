@@ -27,9 +27,13 @@ Keep hierarchy readable and avoid deeply nested wrappers.
 
 Las migas de pan son opcionales y van al inicio de `.pagetitle`, antes del título y sus acciones. Usa el parcial `admin-panel/parts/breadcrumbs.php` mediante `ModuleRuntime::file('views', ..., 'admin-panel')`, con `$breadcrumbs` como lista de `['label' => ..., 'url' => ...]`. El último elemento representa la pantalla actual y no lleva enlace. Define la jerarquía explícitamente; no la deduzcas de segmentos de URL ni añadas destinos sin permiso. El parcial escapa etiquetas y enlaces. Consulta `docs/panel-administrativo.md` para el ejemplo completo.
 
+Junto al título de la vista coloca únicamente sus acciones principales y secundarias, como crear o exportar. Resuelve el regreso mediante las migas de pan o la navegación lateral. Cuando el bloque tenga acciones, conserva su orden y deja que se reorganicen en pantallas estrechas.
+
 Las tarjetas de contenido de administración deben tener un `.card-header` como hijo directo de `.card`, con el título semántico `h2.card-title` dentro; después va `.card-body`. Este contrato también se aplica a filtros, formularios, listados y estados vacíos. No coloques el título de la tarjeta dentro de `.card-body` ni simules una cabecera coloreando un `h2` del cuerpo. Las subsecciones del contenido conservan sus propios encabezados. Las miniaturas de medios son elementos de selección, no paneles de contenido.
 
 El módulo administrativo aporta el fondo tenue de `.card-header` usando la paleta existente, para claro y oscuro. Conserva los colores explícitos de estado. Para botones outline con fondo tenue, añade el modificador opcional `.btn-outline-subtle` a `.btn.btn-outline-primary` u otra variante outline; no reemplaces las variantes Bootstrap existentes ni sus estados interactivos.
+
+Usa la variante secundaria con relleno para las acciones secundarias sobre una alerta. En cambio, los controles de filtrado usan las variantes outline primaria y secundaria indicadas en [Filtros y paginación](list-filter-pagination.md). Para acciones compactas de consulta en la cabecera de una tarjeta, como «Ver datos», usa un botón pequeño tipo pill. Las acciones de cada fila conservan el patrón contextual del listado.
 
 Supporting text is optional: add a subtitle only when it provides useful information, never merely to fill the title area. For Notifications, summaries open the server-rendered detail modal through the protected AJAX endpoint; keep read-state changes CSRF-protected and row padding inside the highlighted background.
 
@@ -39,7 +43,7 @@ Before changing an admin screen, compare its markup with an approved screen of t
 
 When the user requests original files from Bebots, Dane or Base Confías, copy the specified originals rather than reinterpreting them. Apply only the explicitly agreed exceptions.
 
-Use the common admin template and CSS without local heading size, weight or margin overrides. Keep New/Add beside the title, supporting text below it, and consecutive cards separated with the existing spacing (for example `mb-4`). Do not remove list padding with `p-0` by default. Form actions stay right-aligned, with Cancel before the primary action; creation and editing share the applicable form structure.
+Use the common admin template and CSS without local heading size, weight or margin overrides. Keep New/Add beside the title, supporting text below it, and consecutive cards separated with the existing spacing (for example `mb-4`). Do not remove list padding with `p-0` by default. Keep standard admin form actions right-aligned, with Cancel before the primary action. A dedicated template or wizard can use its approved alignment. Creation and editing share the applicable form structure.
 
 Before delivery, compare title/subtitle/actions, card spacing and padding, footer, assets and button order with the approved reference. Check empty, single-page and multi-page lists, including filtered AJAX replacement. Check responsive layout and themes when affected. Report unverified checks rather than claiming completion. The agent owns this verification; do not require the user to repeat these conventions for each screen.
 
@@ -58,11 +62,7 @@ Do not jump straight to `display: grid` for screens that Bootstrap columns or fl
 
 ## Semantic Structure
 
-In admin screens, `section` should be rare.
-
-Use `section` only when the screen truly has large, separate areas with their own heading and identity.
-Do not use `section` inside card bodies, modal bodies, repeated list items, or small component fragments.
-For those internal subdivisions, prefer `div`, `row`, and `col-*`.
+Use `section` for independently identifiable groups of content or component examples. Give each group a heading or accessible name and keep the project's section spacing. Inside card and modal bodies, repeated items and other small fragments, use `div`, `row`, and `col-*` for layout.
 
 ## Form Structure
 
