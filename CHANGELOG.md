@@ -2,6 +2,10 @@
 
 ## Sin publicar
 
+## 5.4.2 — 2026-12-06
+
+- Documentación de interfaz: añade el patrón de navegación lateral por módulo y los criterios de contraste en modo oscuro para cabeceras, controles y etiquetas.
+
 ## 5.4.1 — 2026-12-06
 
 - Panel administrativo: limita a 5 px el desplazamiento de los enlaces principales de la barra lateral al pasar el ratón, conservando la sangría normal de 10 px.

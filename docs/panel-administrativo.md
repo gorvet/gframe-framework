@@ -8,6 +8,12 @@
 
 La barra lateral conserva su posición de desplazamiento al recargar o cambiar de página. La posición se guarda en `sessionStorage`, por pestaña y ruta base de la aplicación. Si el navegador bloquea ese almacenamiento, el menú sigue funcionando sin guardar la posición.
 
+### Navegación contextual por módulo
+
+En un panel con muchos destinos, conserva los accesos generales y agrupa las páginas que comparten un módulo. Fuera del módulo, el enlace principal lleva a su vista de entrada. Al pasar el puntero por ese enlace, sus subopciones pueden aparecer en un panel lateral temporal que se mantenga visible al mover el puntero hacia él. Añade un botón separado para abrir las subopciones con teclado o en pantallas táctiles. En el menú móvil, muéstralas debajo del enlace principal.
+
+Al navegar al módulo, muestra sus subopciones desplegadas dentro de la barra lateral. Determina la rama abierta por la vista actual y marca el enlace exacto con `aria-current="page"`. Si el menú se desplaza por separado, comprueba que la vista previa pueda sobresalir de la barra, se ajuste a la altura disponible y se cierre con Escape.
+
 Con el menú expandido, los enlaces principales mantienen una sangría de 10 px que aumenta a 15 px al pasar el ratón, para evitar un desplazamiento excesivo del texto y los iconos.
 
 ## Crear una pantalla administrativa
@@ -158,6 +164,8 @@ Añade `btn-outline-subtle` junto a la variante outline que necesites:
 El modificador aplica el color del botón con un 5 % de opacidad sobre la superficie existente. Se distribuye en `public/css/bootstrap-buttons-compat.css`, ya cargado por la plantilla administrativa. Conserva el borde y los estados hover, activo y deshabilitado de Bootstrap, con un contorno visible para el foco de teclado. Los botones que no incluyen el modificador conservan su aspecto.
 
 Personaliza colores, tipografía, bordes y sombras en `public/css/variables.css`. Registra el CSS administrativo propio después de los recursos compartidos. No edites los originales dentro de Composer.
+
+Al ajustar el modo oscuro de un proyecto, comprueba que la cabecera se distinga del cuerpo de la tarjeta. Reutiliza las variables de superficie y de texto para los títulos, iconos, bordes, botones outline y textos de ejemplo en los campos. Comprueba también los estados de interacción y conserva los colores semánticos de las cabeceras de estado.
 
 Los botones de acciones de listados usan:
 

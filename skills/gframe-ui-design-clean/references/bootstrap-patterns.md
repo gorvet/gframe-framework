@@ -43,6 +43,7 @@ For GFrame admin title/actions, cards, forms and acceptance details, follow the 
 ## Navigation and Sidebars
 
 - Sidebar links should look navigable without competing with section titles. When the menu serves as a component index, expose each page directly under a meaningful group heading.
+- Cuando varios destinos pertenezcan a un módulo con página propia, conserva el enlace principal y muestra sus subopciones como vista previa lateral al pasar el puntero. El clic en el enlace abre el módulo. Dentro del módulo, despliega sus subopciones en la propia barra y destaca la vista actual. Ofrece un control aparte para teclado y pantallas táctiles. Consulta el patrón de navegación contextual de `docs/panel-administrativo.md`.
 - Keep active state, hover, focus, and visited context clear.
 - Sticky sidebars need a safe top offset, a height limit when appropriate, and a non-sticky small-screen fallback.
 - Preserve the existing mobile navigation mechanism. Bootstrap offcanvas is an option when the task needs that pattern, not a requirement to replace the current admin sidebar or public menu. Do not let two controllers manage the same menu.
@@ -58,6 +59,7 @@ For GFrame admin title/actions, cards, forms and acceptance details, follow the 
 ## Visual Decisions
 
 - Prefer the application's type scale, spacing rhythm, borders, and Bootstrap variables before adding new tokens.
+- En modo oscuro, usa las variables de superficie y texto de `variables.css` y Bootstrap para distinguir la cabecera del cuerpo de la tarjeta. Comprueba el contraste de los iconos, los botones outline, los textos de ejemplo y las etiquetas sobre sus superficies reales. Conserva los colores semánticos y verifica el aspecto en claro.
 - Use one clear accent and a restrained surface hierarchy.
 - Radius and shadow communicate containment and elevation; do not apply them uniformly to every block.
 - Add icons only when they improve recognition or affordance. Pair unfamiliar icons with text.
