@@ -42,4 +42,13 @@ final class AdminBreadcrumbsTest extends TestCase
             self::assertStringNotContainsString('href=', $html);
         }
     }
+
+    public function testIconKeepsTheAccessibleLabel(): void
+    {
+        $html = $this->render([
+            ['label' => 'Inicio & panel', 'url' => '/admin', 'icon' => 'gicon-house'],
+            ['label' => 'Actual'],
+        ]);
+        self::assertStringContainsString('<a href="/admin"><i class="gicon-house" aria-hidden="true"></i><span class="visually-hidden">Inicio &amp; panel</span></a>', $html);
+    }
 }

@@ -2,11 +2,16 @@
 $identity = is_array($_SESSION['auth'] ?? null) ? $_SESSION['auth'] : [];
 $displayName = trim((string)($identity['name'] ?? ''));
 if ($displayName === '') $displayName = explode('@', trim((string)($identity['email'] ?? '')), 2)[0];
+$showNavigationSearch = \GFrame\Config\ConfigRepository::get('admin_panel.navigation_search', false) === true;
 ?>
 <header id="header" class="header fixed-top d-flex align-items-center">
     <a class="logo admin-brand d-none d-lg-flex align-items-center text-decoration-none" href="<?= htmlspecialchars((string)site_url, ENT_QUOTES, 'UTF-8') ?>"><?php include \GFrame\Modules\ModuleRuntime::file('views', 'admin-panel/parts/brand.php', 'admin-panel'); ?></a>
+    <?php if ($showNavigationSearch): ?>
+        <?php include \GFrame\Modules\ModuleRuntime::file('views', 'admin-panel/parts/navigation-search.php', 'admin-panel'); ?>
+    <?php endif; ?>
     <nav class="navbar ms-auto" aria-label="Acciones de la cuenta">
         <ul class="navbar-nav flex-row align-items-center">
+            <?php include \GFrame\Modules\ModuleRuntime::file('views', 'admin-panel/parts/quick-actions.php', 'admin-panel'); ?>
             <?php foreach (glob(ABSPATH . 'app/views/admin-panel/parts/header-actions/*.php') ?: [] as $headerAction): include $headerAction; endforeach; ?>
             <li class="nav-item"><button id="darkmode" class="nav-link btn" type="button" aria-label="Cambiar tema" aria-pressed="false"><i class="gicon-darkmode" aria-hidden="true"></i></button></li>
             <li class="nav-item dropdown">

@@ -109,6 +109,12 @@ Copia el original correspondiente si necesitas partir de su estructura. Sin pers
 
 Los módulos pueden aportar acciones en `parts/header-actions/` y sus recursos en `app/views/templates/meta/admin/`. La campana de Notificaciones aparece solo cuando se instala ese módulo.
 
+### Buscador y accesos rápidos
+
+Para activar el buscador, añade `'admin_panel' => ['navigation_search' => true]` a `config/app.php`. El buscador filtra los enlaces del menú lateral que el servidor ya mostró al usuario.
+
+Para añadir accesos rápidos, crea `app/views/admin-panel/parts/quick-links.php` y devuelve un arreglo de elementos con `label`, `url` e `icon` opcional. Filtra los destinos en el servidor según los permisos y devuelve un arreglo vacío cuando no haya enlaces autorizados. Cada destino conserva su propio control de acceso.
+
 ### Logotipos del panel
 
 El parcial nativo muestra el nombre del sitio. Para usar dos logotipos, crea `app/views/admin-panel/parts/brand.php` con las rutas de las imágenes de tu proyecto:
@@ -145,6 +151,8 @@ Dentro de `.pagetitle`, incluye el parcial antes del título. La jerarquía se d
 ```
 
 El último elemento se muestra como pantalla actual, sin enlace y con `aria-current="page"`. Una lista vacía no produce navegación. Las etiquetas se imprimen como texto escapado y solo se admiten enlaces HTTP, HTTPS o relativos sin caracteres de control. Usa destinos que el usuario pueda visitar. El parcial puede personalizarse en `app/views/admin-panel/parts/breadcrumbs.php`, conservando su contrato accesible.
+
+Para mostrar un icono, añade `'icon' => 'gicon-house'` al elemento correspondiente. El icono es decorativo y `label` sigue identificando el destino para lectores de pantalla.
 
 Junto al título van las acciones principales y secundarias de la vista, como crear o exportar. El regreso se resuelve con las migas de pan o la barra lateral.
 
@@ -191,6 +199,8 @@ Los botones de acciones de listados usan:
     Acciones
 </button>
 ```
+
+Para un disparador compacto de tres puntos, añade `btn-list-actions-icon` al botón, incluye un icono decorativo y asigna una etiqueta accesible, como `aria-label="Acciones del registro"`. Activa el desplegable con `data-bs-toggle="dropdown"` y usa `dropdown-menu dropdown-menu-end list-actions-menu` para que los textos largos puedan ocupar varias líneas. En tablas desplazables, comprueba la apertura cerca del borde y, si se recorta, usa `data-bs-config='{"popperConfig":{"strategy":"fixed"}}'` en el botón.
 
 Añade `dropdown-toggle` y los atributos de Bootstrap cuando abran un desplegable. En formularios, coloca Cancelar antes de la acción principal y alinea las acciones a la derecha. Los botones de SweetAlert están centrados.
 

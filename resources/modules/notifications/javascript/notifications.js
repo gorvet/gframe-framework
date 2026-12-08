@@ -115,9 +115,10 @@
         $(this).addClass('active').attr('aria-pressed', 'true');
         page = 1; loadHistory(true);
     });
-    history.on('click', '#all_items_pagination a', function (event) {
+    history.on('click', '#notifications-pagination a[data-page], #all_items_pagination a', function (event) {
         event.preventDefault();
-        page = $(this).hasClass('prev') ? page - 1 : ($(this).hasClass('next') ? page + 1 : Number($(this).text()));
+        const target = this.dataset.page ?? ($(this).hasClass('prev') ? page - 1 : ($(this).hasClass('next') ? page + 1 : $(this).text()));
+        page = Number(target);
         page = Math.max(1, page); loadHistory(true);
     });
     history.on('click', '[data-notifications-page]', function () {

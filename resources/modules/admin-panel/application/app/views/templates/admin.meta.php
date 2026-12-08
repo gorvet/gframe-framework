@@ -19,6 +19,7 @@ return [
         'public/vendors/external/sweetalert2/sweetalert2.all.min.js',
         'public/vendors/internal/gframe-alerts/alertToast.js',
         'public/js/modules/admin-panel/admin.js',
+        'public/js/modules/admin-panel/navigation-search.js',
         'public/js/modules/admin-panel/sidebar-scroll.js',
     ],
 ];

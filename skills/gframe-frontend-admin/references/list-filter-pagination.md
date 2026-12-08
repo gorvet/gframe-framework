@@ -18,6 +18,8 @@ For initial GET screens:
 
 List action-menu triggers use `btn btn-outline-secondary btn-list-actions btn-sm` (plus `dropdown-toggle` when needed): a light/white background and neutral outline, never a solid dark secondary button. Reuse the shared admin CSS class in future lists instead of styling each view separately. Preserve theme-aware text and light hover/open states.
 
+For a compact icon-only trigger, add `btn-list-actions-icon`, keep the icon decorative and name the button. Use `list-actions-menu` on the Bootstrap menu where long items need to wrap.
+
 1. Controller calls the model list method.
 2. Controller renders the list partial with output buffering.
 3. Controller appends the rendered markup as `html`.
@@ -39,7 +41,7 @@ The matching package's `docs/orm.md` explains data/count/page calculation; `docs
 
 `creaPaginacion(total_pages, page)` renders JS controls for `#all_items_pagination`; the delegated click handlers call the application's `window.fetchDataForPage(page)`. The callback sends the existing filters/tokens to the authorized endpoint and replaces the returned partial. Wait for frontend-core readiness as described in the component reference. Do not mix a second custom click handler with the existing callback for the same controls.
 
-Both helpers can render one-page controls unless the caller guards them. With zero pages, the JS helper returns before clearing previous markup; clear/hide the owned container when appropriate. Fixed IDs/global callback support one such listing per screen; independent listings need their own established container controllers. Never use this helper to infer server authorization or relevance across records not loaded.
+Both helpers can render one-page controls unless the caller guards them. With zero pages, the JS helper returns before clearing previous markup; clear/hide the owned container when appropriate. For independent server-rendered lists, pass a distinct `id` and `label` to `PaginationHelper::render` and delegate `[data-page]` clicks within the owning list. The legacy IDs and global callback still serve one listing per screen. Never use pagination to infer authorization or relevance across records not loaded.
 
 Common admin pagination uses backend-rendered controls plus JS handlers. Coloca la paginación junto al listado: a la derecha en la vista administrativa y centrada al pie cuando corresponda al diseño público o editorial. Conserva los controles y las elipsis del paginador nativo.
 

@@ -71,7 +71,7 @@ Un aviso ajeno, expirado o eliminado devuelve `notification_not_found`. Comprueb
 
 ## Interfaz y rutas
 
-Una vista puede resolver `notifications/_inbox.php` con `ModuleRuntime::file('views', 'notifications/_inbox.php', 'notifications')` e incluirlo dentro de un contenedor con `data-notifications-inbox`. Se utiliza primero la personalización en `app` y después el original del módulo. La interfaz no incluye «Marcar todas», borrado ni archivo; los endpoints anteriores se conservan por compatibilidad.
+Una vista puede resolver `notifications/_inbox.php` con `ModuleRuntime::file('views', 'notifications/_inbox.php', 'notifications')` e incluirlo dentro de un contenedor con `data-notifications-inbox`. Se utiliza primero la personalización en `app` y después el original del módulo.
 
 Las rutas autenticadas disponibles son:
 
@@ -86,6 +86,8 @@ Las rutas autenticadas disponibles son:
 El usuario solo puede consultar o modificar sus propias notificaciones dentro de su tenant. La eliminación es lógica y las notificaciones expiradas se excluyen antes de aplicar el límite o paginar. El contador muestra todas las no leídas vigentes del ámbito, no solo las que caben en el desplegable. El enlace de acción aparece únicamente si es HTTP, HTTPS o una ruta local segura.
 
 La ruta autenticada `GET notifications` muestra el listado con título y espaciado del admin y filtros «Todas» y «No leídas», también disponibles en la campana. Solo se muestra la paginación común cuando existe más de una página. Cada fila contiene un icono de importancia, resumen de dos líneas y punto únicamente si no está leída. El menú de tres puntos permite marcar como leída o no leída; no ofrece borrado ni archivo. Se conserva la API anterior de eliminación lógica por compatibilidad, no como acción de la interfaz.
+
+La campana y el historial incluyen **Marcar todas como leídas**. La acción abarca las notificaciones del usuario en el ámbito actual, aunque la lista esté filtrada o paginada, y actualiza ambas vistas y el contador.
 
 Al pulsar una fila se envía un POST con CSRF a `ajax/notifications/detail`; el controlador consulta el aviso, lo marca como leído y devuelve en `html` el modal renderizado en PHP. El frontend abre el modal sin navegar a otra pantalla y actualiza contador y listados. La consulta y el cambio de estado verifican usuario, tenant, caducidad y eliminación. El mensaje completo y el enlace de acción seguro aparecen dentro del modal. Se conserva `GET notifications/view?id=ID` como enlace alternativo si JavaScript no está disponible; el GET no modifica datos.
 

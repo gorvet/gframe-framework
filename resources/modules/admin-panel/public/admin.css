@@ -610,6 +610,71 @@ background: var(--bs-primary-bg-subtle);
   --bs-btn-active-bg: var(--bs-tertiary-bg);
   --bs-btn-active-border-color: var(--bs-secondary-color);
 }
+
+.tpl-admin .btn-list-actions.btn-list-actions-icon {
+  --bs-btn-border-color: transparent;
+  --bs-btn-bg: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+}
+
+.tpl-admin .btn-list-actions-icon:focus-visible {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 1px;
+}
+
+.tpl-admin .list-actions-menu .dropdown-item {
+  white-space: normal;
+}
+
+.admin-navigation-search-form {
+  position: relative;
+  width: clamp(11rem, 20vw, 18rem);
+}
+
+.admin-navigation-results {
+  position: absolute;
+  inset: calc(100% + .25rem) 0 auto;
+  max-height: 50vh;
+  overflow: auto;
+  padding-block: .25rem;
+  background: var(--bs-body-bg);
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  box-shadow: var(--bs-box-shadow-card);
+}
+
+.admin-navigation-results .dropdown-item,
+#admin-quick-actions .dropdown-item {
+  white-space: normal;
+}
+
+.tpl-admin #header #admin-quick-actions {
+  max-width: min(18rem, calc(100vw - 2rem));
+  max-height: 50vh;
+  overflow: auto;
+}
+
+@media (max-width: 767.98px) {
+  .admin-navigation-search-form {
+    display: none;
+    position: absolute;
+    inset: calc(100% + .25rem) .75rem auto;
+    width: auto;
+    padding: .5rem;
+    background: var(--bs-body-bg);
+    border: var(--bs-border-width) solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+  }
+
+  .admin-navigation-search-form.is-open {
+    display: block;
+  }
+}
 /* La barra de acciones del admin no es el menú móvil de las páginas públicas. */
 .tpl-admin #header .navbar { position: relative; padding: 0; }
 .tpl-admin #header .navbar > ul.navbar-nav { position: static; width: auto; height: auto; inset: auto; }

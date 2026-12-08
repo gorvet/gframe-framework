@@ -2,6 +2,9 @@
 
 ## Sin publicar
 
+- Panel administrativo: admite paginadores independientes, iconos opcionales en las migas de pan, menús de acciones compactos, buscador de navegación y accesos rápidos.
+- Notificaciones: añade la acción de marcar todas como leídas en la campana y el historial.
+
 - Panel administrativo: admite logotipos por tema mediante un parcial compartido entre la cabecera de escritorio y el menú lateral móvil.
 - Autenticación: las pestañas con un aviso de sesión cerrada recuperan su propia URL tras el acceso en otra pestaña. El botón **Acceder** conserva ese destino aunque falle la comunicación entre pestañas.
 

@@ -109,6 +109,16 @@ final class AdminPanelTest extends TestCase
             self::assertStringContainsString('data-bs-theme="light"', $html);
             self::assertStringNotContainsString('data-gf-theme', $html);
             self::assertStringNotContainsString('data-notifications-inbox', $html);
+            self::assertStringNotContainsString('data-admin-navigation-search', $html);
+            self::assertStringNotContainsString('id="admin-quick-actions"', $html);
+
+            \GFrame\Config\ConfigRepository::merge(['admin_panel' => ['navigation_search' => true]]);
+            file_put_contents($project . '/app/views/admin-panel/parts/quick-links.php', '<?php return [["label" => "Crear informe", "url" => "/admin/reports/new"], ["label" => "Oculto", "url" => "javascript:alert(1)"]];');
+            $navigationHtml = $this->renderPage($render, $route);
+            self::assertStringContainsString('data-admin-navigation-search', $navigationHtml);
+            self::assertStringContainsString('public/js/modules/admin-panel/navigation-search.js', $navigationHtml);
+            self::assertStringContainsString('href="/admin/reports/new"', $navigationHtml);
+            self::assertStringNotContainsString('javascript:alert(1)', $navigationHtml);
 
             $_SESSION['auth'] = ['email' => 'ada@example.test'];
             $fallbackHtml = $this->renderPage($render, $route);

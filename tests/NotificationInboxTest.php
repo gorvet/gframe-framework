@@ -31,7 +31,7 @@ final class NotificationInboxTest extends TestCase
         self::assertStringNotContainsString('top-0 start-100', $html);
         self::assertStringContainsString('gframe-notifications-menu', $html);
         self::assertStringContainsString('data-bs-auto-close="outside"', $html);
-        self::assertStringNotContainsString('data-notifications-mark-all', $html);
+        self::assertStringContainsString('data-notifications-mark-all', $html);
         $css = (string)file_get_contents($root . '/resources/modules/notifications/public/notifications.css');
         self::assertStringContainsString('position: absolute !important', $css);
         self::assertStringContainsString('position: fixed !important', $css);
@@ -65,6 +65,16 @@ final class NotificationInboxTest extends TestCase
         self::assertCount(5, $history['data']['items']);
         self::assertSame(2, $history['meta']['total_pages']);
         self::assertSame([], $service->history(7, 1, 20, false, 4)['data']['items']);
+
+        $service->notify(7, ['title' => 'Otro ámbito', 'message' => 'Contenido'], 4);
+        $service->notify(8, ['title' => 'Otro usuario', 'message' => 'Contenido'], 3);
+        self::assertSame(25, $service->markAllRead(7, 3)['data']['updated']);
+        self::assertSame(0, $service->inbox(7, 20, 3)['data']['unread']);
+        self::assertSame(1, $service->inbox(7, 20, 4)['data']['unread']);
+        self::assertSame(1, $service->inbox(8, 20, 3)['data']['unread']);
+        $history = $service->history(7, 2, 20, true, 3);
+        self::assertSame([], $history['data']['items']);
+        self::assertSame(1, $history['meta']['page']);
     }
 
     public function testDetailAndUnreadChangesRespectUserTenantAndVisibility(): void
@@ -148,9 +158,9 @@ final class NotificationInboxTest extends TestCase
                 self::assertStringContainsString('<h1 class="me-3">Notificaciones</h1>', $html);
                 self::assertStringNotContainsString('Consulta tus avisos', $html);
                 self::assertStringNotContainsString('container py-', $html);
-                self::assertStringNotContainsString('data-notifications-mark-all', $html);
+                self::assertStringContainsString('data-notifications-mark-all', $html);
                 self::assertStringContainsString('data-notifications-filter="unread"', $html);
-                self::assertSame($pages > 1, str_contains($html, 'all_items_pagination'));
+                self::assertSame($pages > 1, str_contains($html, 'id="notifications-pagination"'));
             }
             $data = ['data' => ['notification' => ['notification_id' => 2, 'title' => '<Aviso>', 'message' => 'Texto completo', 'created_at' => '2026-09-30', 'action_url' => 'javascript:alert(1)']]];
             ob_start(); include $views . 'app/views/notifications/notificationsView.php'; $html = (string)ob_get_clean();

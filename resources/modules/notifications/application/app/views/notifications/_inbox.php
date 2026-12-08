@@ -17,8 +17,8 @@ $escape = static fn($value): string => htmlspecialchars((string)$value, ENT_QUOT
     <div class="notification-row-actions">
         <?php if ($unread): ?><span class="notification-unread-dot" title="No leída"><span class="visually-hidden">No leída</span></span><?php endif; ?>
         <div class="dropdown notification-actions-dropdown">
-            <button class="btn btn-link btn-sm notification-more" type="button" data-bs-toggle="dropdown" data-bs-config='{"popperConfig":{"strategy":"fixed","modifiers":[{"name":"applyStyles","enabled":true},{"name":"preventOverflow","options":{"boundary":[],"rootBoundary":"viewport","padding":8,"altAxis":true}}]}}' aria-expanded="false" aria-label="Opciones de la notificación">&hellip;</button>
-            <ul class="dropdown-menu dropdown-menu-end"><li><button class="dropdown-item" type="button" data-notification-id="<?= $id ?>" <?= $unread ? 'data-notification-read' : 'data-notification-unread' ?>><?= $unread ? 'Marcar como leída' : 'Marcar como no leída' ?></button></li></ul>
+            <button class="btn btn-link btn-sm btn-list-actions btn-list-actions-icon notification-more" type="button" data-bs-toggle="dropdown" data-bs-config='{"popperConfig":{"strategy":"fixed","modifiers":[{"name":"applyStyles","enabled":true},{"name":"preventOverflow","options":{"boundary":[],"rootBoundary":"viewport","padding":8,"altAxis":true}}]}}' aria-expanded="false" aria-label="Opciones de la notificación"><span aria-hidden="true">&hellip;</span></button>
+            <ul class="dropdown-menu dropdown-menu-end list-actions-menu"><li><button class="dropdown-item" type="button" data-notification-id="<?= $id ?>" <?= $unread ? 'data-notification-read' : 'data-notification-unread' ?>><?= $unread ? 'Marcar como leída' : 'Marcar como no leída' ?></button></li></ul>
         </div>
     </div>
 </article>

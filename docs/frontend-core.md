@@ -150,7 +150,9 @@ Este patrón actualiza fragmentos dentro de una pantalla. Las visitas a páginas
 
 `creaPaginacion(total_pages, page)` genera los controles de `#all_items_pagination`. Define `window.fetchDataForPage(page)` en tu vista para solicitar la página y actualizar el contenedor con el HTML del servidor. Los eventos de navegación se limitan a ese contenedor. Esta utilidad no consulta datos ni impone sincronización con la URL.
 
-El helper genera controles incluso con una sola página. Su vista debe ocultar o vaciar el contenedor cuando no se necesite; con cero páginas, la función retorna sin limpiar el HTML anterior. El callback global y el ID fijo sirven para un listado por pantalla. Para varios listados independientes, use controladores propios por contenedor.
+Para dos listados independientes, renderiza cada paginador con su propio identificador y conecta sus enlaces al controlador del listado correspondiente. Consulta las opciones de [PaginationHelper](helpers-php.md#paginationhelper).
+
+El helper genera controles incluso con una sola página. Su vista debe ocultar o vaciar el contenedor cuando no se necesite; con cero páginas, la función retorna sin limpiar el HTML anterior. El callback global y el ID fijo sirven para un listado por pantalla.
 
 ## Helpers y extensión
 

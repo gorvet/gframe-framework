@@ -14,7 +14,7 @@ No todos los helpers tienen el mismo nivel de abstracción: algunos son utilidad
 | `ViewHelper` | render de un fragmento PHP a string | Recibe una ruta absoluta; no resuelve módulos automáticamente. |
 | `MediaPathHelper` | derivar URL/ruta de thumbnail por sufijo | Solo transforma el string; no comprueba que el archivo exista. |
 | `MenuHelper` | render de menús HTML | Acoplado a la estructura/clases de navegación de GFrame/Bootstrap. |
-| `PaginationHelper` | render de paginación HTML | Acoplado a IDs/clases usados por el frontend de GFrame. |
+| `PaginationHelper` | render de paginación HTML | Admite las convenciones históricas y paginadores independientes. |
 | `LogHelper` | log plano (`write`) y por niveles con contexto, rotación y redacción | Diagnóstico y trazas operativas; no sustituye una plataforma de auditoría u observabilidad. |
 | `CorsHelper` | emisión de cabeceras CORS de bajo nivel | En rutas normales usa el middleware/canal de GFrame antes de emitir CORS manualmente. |
 
@@ -197,6 +197,19 @@ Genera el bloque HTML de paginación usado por el frontend actual, con:
 - clases `prev`, `next` y `linkeable` utilizadas por el frontend.
 
 El helper **renderiza HTML**; no consulta datos, no calcula `totalPages` y no cambia la URL.
+
+Para varios listados en la misma vista, asigna un identificador y una etiqueta distintos a cada uno:
+
+```php
+PaginationHelper::render($totalPages, $page, [
+    'id' => 'clients-pagination',
+    'label' => 'Páginas de clientes',
+    'align' => 'center',
+    'url' => static fn(int $page): string => '?clients_page=' . $page,
+]);
+```
+
+`align` admite `start`, `center` y `end`. Con `id`, cada enlace lleva `data-page` y pertenece al contenedor indicado. Para AJAX, delega los clics dentro de ese contenedor al controlador del listado. Puedes omitir `url` si el listado funciona exclusivamente con AJAX. La opción `data` permite añadir atributos a los enlaces. Por ejemplo, `['clients-page' => null]` asigna el número de destino a `data-clients-page`.
 
 Para listados AJAX consulta [Frontend core](frontend-core.md).
 
