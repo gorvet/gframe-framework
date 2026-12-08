@@ -143,6 +143,7 @@ final class AuthUiTest extends TestCase
         $initialMail = $sender->last;
         self::assertSame(10, $initialMail['options']['timeout']);
         self::assertStringStartsWith('https://example.test/app/login/verify?v=', $initialMail['variables']['aHref']);
+        self::assertSame('Verificar mi cuenta', $initialMail['variables']['aText']);
         self::assertStringContainsString('Gracias por registrarte.', $initialMail['variables']['p1']);
         $_POST = ['login_email' => 'user@example.test'];
         $response = $controller->resendVerification();
@@ -155,6 +156,7 @@ final class AuthUiTest extends TestCase
         self::assertSame('Verifica tu cuenta · GFrame', $captured['subject']);
         self::assertSame('user', $captured['options']['recipient_name']);
         self::assertStringStartsWith('https://example.test/app/login/verify?v=', $captured['variables']['aHref']);
+        self::assertSame('Verificar mi cuenta', $captured['variables']['aText']);
         $_POST = ['recovery_email' => 'user@example.test'];
         $response = $controller->recovery();
         self::assertSame('recovery_requested', $response['code']);
@@ -162,7 +164,7 @@ final class AuthUiTest extends TestCase
         $recoveryMail = $sender->last;
         self::assertSame('Recupera tu cuenta · GFrame', $recoveryMail['subject']);
         self::assertSame('Hola, user.', $recoveryMail['variables']['greeting']);
-        self::assertSame('Establecer una contraseña', $recoveryMail['variables']['aText']);
+        self::assertSame('Restablecer contraseña', $recoveryMail['variables']['aText']);
         self::assertStringStartsWith('https://example.test/app/login/resetpassword?rp=', $recoveryMail['variables']['aHref']);
         $registry = new \GFrame\Mail\MailTemplateRegistry($this->frameworkPath . '/resources/skeleton/app/views/templates/mail');
         foreach ([$initialMail, $captured, $recoveryMail] as $mail) {
@@ -172,6 +174,7 @@ final class AuthUiTest extends TestCase
             self::assertStringContainsString('Construido con GFrame.', $html);
             self::assertStringNotContainsString('{{', $html);
             self::assertStringContainsString($mail['variables']['h1'], $html);
+            self::assertStringContainsString('>' . $mail['variables']['aText'] . '</a>', $html);
         }
     }
 }

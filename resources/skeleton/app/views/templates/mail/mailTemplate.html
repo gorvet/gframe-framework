@@ -67,26 +67,10 @@
 			text-align:left;
 		}
 
-		.btn {
-			display:block;
-			font-size:16px;
-			text-decoration:none;
-			color:#FFFFFF;
-			text-align:center;
-			max-width:250px;
-			border-radius:5px;
-			margin: auto;
-			background: {{mailPrimary}};
-			border: none;
-			min-width: 150px;
-			padding: 10px 20px;
-			margin-bottom: 10px;
-		}
 		.p2{
 			font-size:16px;
 			text-align:left;
 		}
-		.btn:hover{ background: {{mailPrimary}}; color: #fff; text-decoration: none;}
 		a { text-decoration: none; color: {{mailPrimary}};}
 		a:hover { color: {{mailPrimary}}; text-decoration:underline ;}
 
@@ -103,7 +87,13 @@
 					<h1 style="{{mailH1Style}}">{{h1}}</h1>
 					<p style="{{mailTextStyle}}">{{greeting}}</p>
 					<p style="{{mailTextStyle}}">{{p1}}</p>
-					<a style="{{mailButtonStyle}}" class="btn" href="{{aHref}}" target="_blank">{{aText}}</a>
+					<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+						<tr>
+							<td align="center" style="padding:0 0 10px;">
+								<a href="{{aHref}}" target="_blank" style="display:inline-block;background:{{mailPrimary}};color:{{mailWhite}};border-radius:5px;padding:10px 20px;font-size:16px;line-height:1.4;text-align:center;text-decoration:none;">{{aText}}</a>
+							</td>
+						</tr>
+					</table>
 					<p style="{{mailSmallTextStyle}}" class="p2">{{p2}}</p>
 				</div>
 			</div>

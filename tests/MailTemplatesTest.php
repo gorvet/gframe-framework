@@ -63,6 +63,8 @@ CSS);
         $html = $registry->render('notification', ['user_name' => 'Ana', 'message' => 'Hola, Ana. Tu cuenta ha sido suspendida.']);
         self::assertSame(1, substr_count($html, 'Hola, Ana.'));
         self::assertStringContainsString('display:none;', $html);
+        self::assertStringContainsString('min-width:150px;', $html);
+        self::assertStringContainsString('max-width:250px;', $html);
         self::assertStringContainsString('Hola, Ana.', $registry->render('notification', ['user_name' => 'Ana', 'message' => 'Mensaje sin saludo.']));
     }
 
@@ -87,7 +89,6 @@ CSS);
             'notification' => $root . '/resources/modules/notifications-email/application/mail',
         ];
         $body = null;
-        $css = null;
         foreach ($templates as $id => $directory) {
             $html = (new MailTemplateRegistry($directory))->render($id, [
                 'mailFont' => 'Arial,sans-serif', 'mailBodyBg' => '#abcdef',
@@ -98,12 +99,35 @@ CSS);
             preg_match('~<style[^>]*>(.*?)</style>~s', $html, $cssMatch);
             self::assertNotEmpty($bodyMatch, $id);
             self::assertNotEmpty($cssMatch, $id);
-            if ($body === null) { $body = $bodyMatch[0]; $css = $cssMatch[1]; }
+            $body ??= $bodyMatch[0];
             self::assertSame($body, $bodyMatch[0], $id);
-            self::assertSame($css, $cssMatch[1], $id);
+            self::assertStringContainsString('font-family:Arial,sans-serif;', $cssMatch[1], $id);
+            self::assertStringContainsString('background-color:#abcdef;', $cssMatch[1], $id);
+            self::assertStringContainsString('color:#654321;', $cssMatch[1], $id);
             self::assertStringContainsString('background:#abcdef', $html);
             self::assertStringContainsString('color:#123456', $html);
             self::assertStringContainsString('height="55"', $html);
         }
+    }
+
+    public function testAccessActionUsesACenteredTableAndFitsItsLabel(): void
+    {
+        $registry = new MailTemplateRegistry(dirname(__DIR__) . '/resources/skeleton/app/views/templates/mail');
+        $html = $registry->render('mailTemplate', [
+            'aHref' => 'https://example.test/reset', 'aText' => 'Restablecer contraseña',
+            'mailPrimary' => '#123456', 'mailWhite' => '#fefefe',
+        ]);
+        $document = new \DOMDocument();
+        $document->loadHTML($html, LIBXML_NOERROR | LIBXML_NOWARNING);
+        $action = (new \DOMXPath($document))
+            ->query('//table[@role="presentation"]/tr/td[@align="center"]/a[@href="https://example.test/reset"]')->item(0);
+        self::assertInstanceOf(\DOMElement::class, $action);
+        self::assertSame('Restablecer contraseña', $action->textContent);
+        $style = $action->getAttribute('style');
+        foreach (['display:inline-block;', 'padding:10px 20px;', 'background:#123456;', 'color:#fefefe;'] as $declaration) {
+            self::assertStringContainsString($declaration, $style);
+        }
+        self::assertStringNotContainsString('width:', $style);
+        self::assertFalse($action->hasAttribute('class'));
     }
 }

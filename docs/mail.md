@@ -184,7 +184,7 @@ Los estilos se incorporan al HTML al generarlo, no se enlaza una hoja CSS extern
 
 El esqueleto publica las dos plantillas originales adaptadas en `app/views/templates/mail/`:
 
-- `mailTemplate`: mensaje con título, saludo y enlace de acción. Variables de contenido: `title`, `h1`, `greeting`, `p1`, `aHref`, `aText` y `p2`.
+- `mailTemplate`: mensaje con título, saludo y botón de acción centrado que se ajusta al texto. Variables de contenido: `title`, `h1`, `greeting`, `p1`, `aHref`, `aText` y `p2`.
 - `contactTemplate`: mensaje de un formulario de contacto. Variables de contenido: `title`, `name`, `subject` y `message`.
 
 ```php

@@ -192,6 +192,8 @@ final class ProjectUpdateServiceTest extends TestCase
         self::assertContains($relative, $result['updated']);
         $registry = new \GFrame\Mail\MailTemplateRegistry($project . '/app/views/templates/mail');
         $html = $registry->render('mailTemplate', ['h1' => 'Verifica tu cuenta', 'greeting' => 'Hola, Ana.', 'p1' => 'Confirma tu correo.', 'aHref' => 'https://example.test/verify', 'aText' => 'Verificar', 'p2' => 'Si no lo solicitaste, ignora este mensaje.']);
+        self::assertStringContainsString('align="center"', $html);
+        self::assertStringContainsString('display:inline-block;', $html);
         self::assertStringContainsString('Hola, Ana.', $html);
         self::assertStringContainsString('Todos los derechos reservados.', $html);
         self::assertStringContainsString('Construido con GFrame.', $html);
