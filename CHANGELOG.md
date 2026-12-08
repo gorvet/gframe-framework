@@ -2,6 +2,10 @@
 
 ## Sin publicar
 
+## 5.5.1 — 2026-12-08
+
+- Seguridad: actualiza PHPMailer a `^7.4` para corregir ocho avisos de seguridad.
+
 ## 5.5.0 — 2026-12-08
 
 - Panel administrativo: admite paginadores independientes, iconos opcionales en las migas de pan, menús de acciones compactos, buscador de navegación y accesos rápidos.
