@@ -16,6 +16,8 @@ Ejecuta estos comandos en la raíz de `gframe-framework`, después de `composer 
 | `php bin/gframe-context.php --project=RUTA` | Muestra contexto JSON del framework o aplicación, sin arrancar la aplicación. |
 | `composer check` | Ejecuta lint, pruebas y validación de skills. |
 
+PHPUnit redirige `error_log` a un archivo temporal exclusivo en el directorio de `sys_get_temp_dir()`. Los errores provocados por las pruebas quedan allí sin ensuciar el log global de PHP.
+
 `composer new` es un script propio de GFrame. Consulta [Instalación](instalacion.md) para generar y arrancar la aplicación.
 
 ### Obtener contexto de desarrollo
