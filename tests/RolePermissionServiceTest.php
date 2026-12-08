@@ -40,6 +40,36 @@ final class RolePermissionServiceTest extends TestCase
 
     #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
     #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
+    public function testGlobalAdministratorCanAuthorizeWithoutSessionUsingStoredPermissions(): void
+    {
+        define('DB_DEFAULT_CONNECTION', 'global_admin_cli');
+        define('DB_CONNECTIONS', ['global_admin_cli' => ['driver' => 'sqlite', 'path' => ':memory:']]);
+        define('TENANT', 'bot_id');
+        define('TENANT_TABLE', 'bots');
+        ConfigRepository::merge(['auth' => ['global_roles' => ['admin']]]);
+        unset($_SESSION);
+        $database = \DatabaseManager::connection();
+        $database->exec("CREATE TABLE roles (role_id INTEGER PRIMARY KEY, name TEXT, slug TEXT, is_system INTEGER, security_version INTEGER, permissions_json TEXT)");
+        $database->exec("CREATE TABLE users (user_id INTEGER PRIMARY KEY, role_id INTEGER, authorization_version INTEGER, permission_overrides_json TEXT)");
+        $database->exec("INSERT INTO roles VALUES (2, 'Admin', 'admin', 0, 1, '{\"users.view\":true}')");
+        $database->exec("INSERT INTO users VALUES (7, 2, 1, '{}')");
+        $service = new RolePermissionService(new \GFrame\Auth\RoleModel());
+
+        $result = $service->authorize(7, 'users.view');
+        self::assertSame('success', $result['status']);
+        self::assertSame('admin', $result['data']['role']);
+        self::assertFalse($result['data']['bypass']);
+        self::assertTrue($result['data']['global_scope']);
+        self::assertSame('success', $service->authorize(7, 'users.view', 42)['status']);
+        self::assertSame('forbidden', $service->authorize(7, 'users.manage')['code']);
+        $database->exec("UPDATE users SET permission_overrides_json = '{\"users.view\":false}' WHERE user_id = 7");
+        self::assertSame('forbidden', $service->authorize(7, 'users.view')['code']);
+        self::assertSame('forbidden', $service->authorize(99, 'users.view')['code']);
+        self::assertArrayNotHasKey('_SESSION', $GLOBALS);
+    }
+
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
     public function testGlobalAdministratorsNeedAssignedPermissionsWithTenancyEnabled(): void
     {
         define('TENANT', 'bot_id');
