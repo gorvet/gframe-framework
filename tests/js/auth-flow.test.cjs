@@ -60,13 +60,13 @@ test('una contraseña fuera de la política usa validationFeedback y no se enví
   assert.equal(state.meterCalls(), 1);
 });
 
-test('already_logged continúa por la ruta web tanto en JSON exitoso como en fallo HTTP', () => {
+test('already_logged conserva rd tanto en JSON exitoso como en fallo HTTP', () => {
   for (const transport of ['done', 'fail']) {
     const state = setup('auth-login-form');
     state.handlers.get('submit').call(state.form, { preventDefault() {} });
     if (transport === 'done') state.requests[0].callbacks.done({ status: 'unauthorized', code: 'already_logged' });
     else state.requests[0].callbacks.fail({ responseJSON: { code: 'already_logged' } }, 'error');
-    assert.deepEqual(state.redirects, ['/app/login']);
+    assert.deepEqual(state.redirects, ['/app/login/resume?rd=admin%2Fitems']);
     assert.equal(state.notices.length, 0);
   }
 });

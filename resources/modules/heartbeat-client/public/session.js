@@ -11,13 +11,16 @@
     const channel = 'BroadcastChannel' in window ? new BroadcastChannel('auth_' + scope) : null;
     const closedKey = 'session_closed_' + scope;
     const expiredKey = 'session_expired_' + scope;
+    const restoredKey = 'session_restored_' + scope;
     let handling = false;
+    let closedAt = 0;
+    let restoredAt = 0;
 
     function redirectTarget(reason) {
         const base = String(window.site_url || '/');
         if (reason === 'logout') return base + 'login';
-        const current = String(window.location.href || '').replace(base, '').replace(/^\/+/, '');
-        return base + 'login?rd=' + encodeURIComponent(current);
+        const current = window.location.href.startsWith(base) ? window.location.href.slice(base.length) : '';
+        return base + 'login/resume?rd=' + encodeURIComponent(current);
     }
 
     function stop(reason) {
@@ -26,9 +29,10 @@
         window.GFHeartbeat?.stop(reason);
     }
 
-    function showClosed(reason) {
-        if (!window.is_protected || handling) return;
+    function showClosed(reason, timestamp = Date.now()) {
+        if (!window.is_protected || handling || !Number.isFinite(timestamp) || timestamp <= restoredAt) return;
         handling = true;
+        closedAt = timestamp;
         stop(reason);
         const title = reason === 'expired'
             ? 'Tu sesión se cerró por inactividad'
@@ -36,23 +40,27 @@
 
         if (typeof window.swalAlert === 'function') {
             window.swalAlert({icon: 'info', title: title, confirmButtonText: 'Acceder', allowOutsideClick: false})
-                .then(() => window.location.assign(redirectTarget(reason)));
+                .then(() => {
+                    if (closedAt) window.location.assign(redirectTarget());
+                });
             return;
         }
 
-        window.location.assign(redirectTarget(reason));
+        window.location.assign(redirectTarget());
     }
 
-    function broadcast(reason, showNotice = true) {
-        channel?.postMessage({type: reason});
-        try { localStorage.setItem(reason === 'expired' ? expiredKey : closedKey, String(Date.now())); } catch (_) {}
-        if (showNotice) {
-            showClosed(reason);
-        } else {
-            handling = true;
-            stop(reason);
-            window.location.assign(redirectTarget(reason));
+    function restore(timestamp) {
+        if (!Number.isFinite(timestamp) || timestamp <= restoredAt) return;
+        restoredAt = timestamp;
+        if (closedAt && timestamp >= closedAt) {
+            closedAt = 0;
+            window.location.reload();
         }
+    }
+
+    function publish(type, key, timestamp) {
+        channel?.postMessage({type, timestamp});
+        try { localStorage.setItem(key, String(timestamp)); } catch (_) {}
     }
 
     function csrfData() {
@@ -72,7 +80,10 @@
             if (!confirmed) return;
             $.post(window.site_url + 'ajax/logout', csrfData(), function (response) {
                 if (response?.status === 'success') {
-                    broadcast('logout', false);
+                    publish('logout', closedKey, Date.now());
+                    handling = true;
+                    stop('logout');
+                    window.location.assign(redirectTarget('logout'));
                 } else {
                     window.alertToast?.({ icon: 'error', title: response?.message || 'No se pudo cerrar la sesión.' });
                 }
@@ -81,15 +92,28 @@
     });
 
     channel && (channel.onmessage = event => {
-        const reason = event?.data?.type;
-        if (reason === 'logout' || reason === 'expired') showClosed(reason);
+        const {type, timestamp} = event.data ?? {};
+        if (type === 'restored') restore(timestamp);
+        else if (type === 'logout' || type === 'expired') showClosed(type, timestamp);
     });
 
     window.addEventListener('storage', event => {
-        if (event.key === closedKey) showClosed('logout');
-        if (event.key === expiredKey) showClosed('expired');
+        if (!event.newValue) return;
+        const timestamp = Number(event.newValue);
+        if (event.key === closedKey) showClosed('logout', timestamp);
+        if (event.key === expiredKey) showClosed('expired', timestamp);
+        if (event.key === restoredKey) restore(timestamp);
     });
 
-    document.addEventListener('gf:heartbeat:expired', () => broadcast('expired'));
+    document.addEventListener('gf:heartbeat:expired', () => {
+        const timestamp = Date.now();
+        publish('expired', expiredKey, timestamp);
+        showClosed('expired', timestamp);
+    });
+    $(document).on('ajaxSuccess', (event, xhr, settings) => {
+        if (settings.url === window.site_url + 'ajax/login' && xhr.responseJSON?.status === 'success') {
+            publish('restored', restoredKey, Date.now());
+        }
+    });
     window.GFHeartbeat?.triggerNow();
 })(jQuery);

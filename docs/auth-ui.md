@@ -25,6 +25,7 @@ La instalación agrega las rutas web y AJAX y los activos de autenticación. El 
 | Método | Ruta | Uso |
 | --- | --- | --- |
 | `GET` | `/login` | Iniciar sesión |
+| `GET` | `/login/resume?rd=…` | Volver a la vista anterior o pedir acceso |
 | `GET` | `/login/register` | Crear una cuenta |
 | `GET` | `/login/lostpassword` | Solicitar recuperación |
 | `GET` | `/login/resetpassword?rp=...` | Establecer una contraseña nueva |
@@ -168,7 +169,9 @@ Los formularios y scripts mantienen estas conexiones:
 
 El saludo del panel usa el nombre que aporte el perfil del proyecto; si no existe, muestra la parte del correo anterior a `@`. Este respaldo se calcula al renderizar y no se guarda como nombre en la sesión ni exige una columna `name` en `users`.
 
-Si otra pestaña ya inició sesión, `auth.js` reconoce `already_logged` tanto en JSON normal como en un fallo HTTP con `responseJSON`. Continúa por `/login`, dejando al middleware web resolver el acceso autenticado; no concatena `rd` sin validación.
+Tras un acceso exitoso, `session.js` avisa a las otras pestañas por BroadcastChannel y `localStorage`. Solo las pestañas con un aviso de cierre o caducidad anterior recargan su URL, incluidos los filtros y el ancla. La recarga puede descartar cambios sin guardar.
+
+El botón **Acceder** del aviso usa `/login/resume?rd=…`. Con una sesión activa, el controlador vuelve al destino interno validado. Si la sesión caducó, abre `/login` con el mismo destino. Si la cuenta requiere cambiar la contraseña, prevalece la ruta configurada para ese cambio. Los formularios de acceso con `rd` también usan esta ruta si reciben `already_logged`.
 
 `AuthModel::updateAuthUser()` acepta resultados `updated` y `no_change`, pero rechaza una fila inexistente. El modelo de autenticación captura `Exception` y devuelve errores estables; no envía detalles técnicos al navegador. `UserModel` conserva su actualización de cuentas para administración y Mi cuenta, sin ejecutar los flujos de login, registro, verificación ni recuperación.
 

@@ -48,6 +48,9 @@ function login(){
   let alertOptions, swalOptions;
   alertOptions = swalOptions = {icon: 'error', title: ''};
   const formData = $('#login').serialize() + (redirectToken !== null ? '&rd=' + encodeURIComponent(redirectToken) : ''); // Obtener los datos del formulario
+  const resumeUrl = site_url + (redirectToken
+    ? 'login/resume?rd=' + encodeURIComponent(redirectToken)
+    : 'login/');
  
   authRequest({
     type: 'POST',
@@ -59,10 +62,10 @@ function login(){
     },
     success: function(response) {
       if(response.status === 'success' || response.code === 'already_logged') {
-        localStorage.removeItem('session_closed');
+        try { localStorage.removeItem('session_closed'); } catch (_) {}
         const target = response.redirect
           ? site_url + response.redirect
-          : site_url + 'login/';
+          : resumeUrl;
         window.location.href = target;
       } 
       else {
@@ -79,7 +82,7 @@ function login(){
     },
     error: function(xhr, status, error) {
       if (xhr.responseJSON && xhr.responseJSON.code === 'already_logged') {
-        window.location.href = site_url + 'login/';
+        window.location.href = resumeUrl;
         return;
       }
       alertOptions.title = ajaxError(status, error).title

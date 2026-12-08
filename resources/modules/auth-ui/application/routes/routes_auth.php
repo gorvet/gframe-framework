@@ -11,6 +11,11 @@ Route::get('login', 'auth-ui/AuthController@login')
     ->noAction()
     ->registerFinal();
 
+Route::get('login/resume', 'auth-ui/AuthController@resumeSession')
+    ->module('auth-ui')
+    ->noRefreshSession()
+    ->registerFinal();
+
 Route::get('login/register', 'auth-ui/AuthController@registerPage')
     ->module('auth-ui')
     ->template('auth')

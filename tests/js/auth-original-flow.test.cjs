@@ -106,6 +106,14 @@ test('login conserva el destino web cuando otra pestaña ya inició sesión', ()
   state.handlers.get('#login:submit')({ preventDefault() {} });
   state.requests[0].error({ responseJSON: { code: 'already_logged' } }, 'error', '');
   assert.equal(state.window.location.href, 'https://example.test/app/login/');
+  for (const transport of ['success', 'error']) {
+    const rd = encodeURIComponent('admin/account?tab=password#form');
+    const withReturn = setup('AuthLogin.js', '?rd=' + rd);
+    withReturn.handlers.get('#login:submit')({ preventDefault() {} });
+    const code = { code: 'already_logged' };
+    withReturn.requests[0][transport](transport === 'success' ? code : { responseJSON: code });
+    assert.equal(withReturn.window.location.href, 'https://example.test/app/login/resume?rd=' + rd);
+  }
 });
 
 test('login cancela el envío nativo, evita solicitudes simultáneas y permite reintentar', () => {

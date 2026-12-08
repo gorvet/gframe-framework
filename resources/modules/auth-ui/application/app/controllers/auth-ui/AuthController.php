@@ -78,6 +78,30 @@ class AuthController
         ];
     }
 
+    public function resumeSession(): never
+    {
+        $input = $_GET['rd'] ?? null;
+        $returnUrl = is_string($input) ? self::returnUrl($input) : null;
+        if ($returnUrl !== null && preg_match('~^(?:login|logout)(?:[/?#]|$)~i', rawurldecode($returnUrl))) {
+            $returnUrl = null;
+        }
+
+        $target = 'login';
+        if ((int)($_SESSION['auth']['id'] ?? 0) > 0) {
+            if (!empty($_SESSION['must_change_password'])) {
+                $target = self::returnUrl(trim((string)config('auth.password_change_redirect', 'account'), '/')) ?? 'account';
+            } else {
+                $target = $returnUrl ?? $target;
+            }
+        } elseif ($returnUrl !== null) {
+            $target .= '?rd=' . rawurlencode($returnUrl);
+        }
+
+        header('Cache-Control: private, no-store');
+        header('Location: ' . rtrim((string)site_url, '/') . '/' . $target, true, 302);
+        exit;
+    }
+
     public function logout(): array
     {
         $this->sessions->logout();
@@ -145,7 +169,7 @@ class AuthController
 
     protected static function returnUrl(string $path): ?string
     {
-        if ($path === '' || str_starts_with($path, '/') || preg_match('/[\\\\:\x00-\x20]/', $path)) return null;
+        if ($path === '' || str_starts_with($path, '/') || preg_match('/[\\\\\x00-\x20]/', $path)) return null;
         $decoded = rawurldecode(explode('?', explode('#', $path, 2)[0], 2)[0]);
         if (str_contains($decoded, '%') || str_starts_with($decoded, '/') || preg_match('/[\\\\:\x00-\x20]/', $decoded)) return null;
         foreach (explode('/', $decoded) as $segment) if ($segment === '.' || $segment === '..') return null;
@@ -164,7 +188,7 @@ class AuthController
         if (($response['status'] ?? '') === 'success' && $token !== '' && !$this->sendAccessMail(
             $email,
             'Recupera tu cuenta',
-            'Establecer una contraseña',
+            'Restablecer contraseña',
             '/login/resetpassword?rp=' . rawurlencode($token),
             'Recibimos una solicitud para restablecer tu contraseña.'
         )) {

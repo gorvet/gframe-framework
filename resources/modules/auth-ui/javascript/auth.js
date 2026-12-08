@@ -2,6 +2,7 @@
     'use strict';
     const base = String(window.site_url || '/');
     const returnPath = new URLSearchParams(window.location.search).get('rd') || '';
+    const resumeUrl = base + (returnPath ? 'login/resume?rd=' + encodeURIComponent(returnPath) : 'login');
     const formSelectors = '#auth-login-form, #auth-register-form, #auth-recovery-form, #auth-reset-form';
 
     function validate(form) {
@@ -58,7 +59,7 @@
             dataType: 'json'
         }).done(response => {
             if (response.code === 'already_logged') {
-                window.location.assign(base + 'login');
+                window.location.assign(resumeUrl);
                 return;
             }
             if (response.status !== 'success') { errorFeedback(response); return; }
@@ -71,7 +72,7 @@
                 .then(result => { if (result.isConfirmed) window.location.assign(base + 'login'); });
         }).fail((xhr, status) => {
             if (xhr.responseJSON?.code === 'already_logged') {
-                window.location.assign(base + 'login');
+                window.location.assign(resumeUrl);
                 return;
             }
             const options = ajaxError(status, '');

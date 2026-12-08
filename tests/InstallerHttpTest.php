@@ -105,6 +105,11 @@ PHP);
                     preg_match('/name="csrfToken" value="([^"]+)"/', $loginBody, $anonymousToken);
                     preg_match('/name="csrfTimestamp" value="([^"]+)"/', $loginBody, $anonymousTimestamp);
                     $anonymousFields = ['csrfToken' => $anonymousToken[1], 'csrfTimestamp' => $anonymousTimestamp[1]];
+                    $returnPath = 'admin/account?filter=12:30&search=A%2BB#password';
+                    $resumeUrl = $base . '/login/resume?rd=' . rawurlencode($returnPath);
+                    [$resumeStatus, , $resumeHeaders] = $this->request($resumeUrl, follow: false);
+                    self::assertSame(302, $resumeStatus);
+                    self::assertContains('Location: ' . $base . '/login?rd=' . rawurlencode($returnPath), $resumeHeaders);
                     $headEnd = strpos($loginBody, '</head>');
                     $siteUrlDeclaration = strpos($loginBody, 'window.site_url =');
                     $jqueryScript = strpos($loginBody, 'public/vendors/external/jquery/jquery.min.js');
@@ -165,6 +170,17 @@ PHP);
                             $cookie = explode(';', substr($header, 12), 2)[0];
                             break;
                         }
+                    }
+                    [$resumeStatus, , $resumeHeaders] = $this->request($resumeUrl, cookie: $cookie, follow: false);
+                    self::assertSame(302, $resumeStatus);
+                    self::assertContains('Location: ' . $base . '/' . $returnPath, $resumeHeaders);
+                    self::assertContains('Cache-Control: private, no-store', $resumeHeaders);
+                    foreach (['https://example.test', '%2e%2e/admin', 'login/resume', 'logout'] as $invalidReturn) {
+                        [$invalidStatus, , $invalidHeaders] = $this->request(
+                            $base . '/login/resume?rd=' . rawurlencode($invalidReturn), cookie: $cookie, follow: false
+                        );
+                        self::assertSame(302, $invalidStatus);
+                        self::assertContains('Location: ' . $base . '/login', $invalidHeaders);
                     }
                     [$adminStatus, $adminBody] = $this->request($base . '/admin', 'GET', null, $cookie);
                     preg_match('/name="csrfToken" value="([^"]+)"/', $adminBody, $authenticatedToken);

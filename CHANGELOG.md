@@ -3,6 +3,7 @@
 ## Sin publicar
 
 - Panel administrativo: admite logotipos por tema mediante un parcial compartido entre la cabecera de escritorio y el menú lateral móvil.
+- Autenticación: las pestañas con un aviso de sesión cerrada recuperan su propia URL tras el acceso en otra pestaña. El botón **Acceder** conserva ese destino aunque falle la comunicación entre pestañas.
 
 ## 5.4.2 — 2026-12-06
 
