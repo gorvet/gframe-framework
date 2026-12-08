@@ -2,6 +2,8 @@
 
 ## Sin publicar
 
+- Panel administrativo: admite logotipos por tema mediante un parcial compartido entre la cabecera de escritorio y el menú lateral móvil.
+
 ## 5.4.2 — 2026-12-06
 
 - Documentación de interfaz: añade el patrón de navegación lateral por módulo y los criterios de contraste en modo oscuro para cabeceras, controles y etiquetas.

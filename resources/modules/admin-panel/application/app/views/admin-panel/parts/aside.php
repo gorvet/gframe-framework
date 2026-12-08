@@ -1,5 +1,5 @@
 <div class="d-flex align-items-center justify-content-between d-lg-none px-3 py-2">
-    <a class="logo text-decoration-none" href="<?= htmlspecialchars((string)site_url, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string)site_name, ENT_QUOTES, 'UTF-8') ?></a>
+    <a class="logo admin-brand text-decoration-none" href="<?= htmlspecialchars((string)site_url, ENT_QUOTES, 'UTF-8') ?>"><?php include \GFrame\Modules\ModuleRuntime::file('views', 'admin-panel/parts/brand.php', 'admin-panel'); ?></a>
     <button class="btn js-mobile-toggle" type="button" aria-label="Cerrar menú"><i class="gicon-close" aria-hidden="true"></i></button>
 </div>
 <div class="d-none d-lg-flex justify-content-end px-3 py-2">

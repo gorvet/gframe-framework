@@ -100,6 +100,7 @@ La comprobación del menú solo controla visibilidad; la ruta también debe exig
 | Archivo del proyecto | Personalización |
 | --- | --- |
 | `app/views/admin-panel/parts/menu.php` | Enlaces iniciales, incluido Escritorio. |
+| `app/views/admin-panel/parts/brand.php` | Identidad en la cabecera de escritorio y el menú lateral móvil. |
 | `app/views/admin-panel/parts/navbar.php` | Identidad y estructura de la barra superior. |
 | `app/views/admin-panel/parts/aside.php` | Estructura completa del menú lateral. |
 | `app/views/templates/adminTemplate.php` | Envoltura completa del panel. |
@@ -107,6 +108,18 @@ La comprobación del menú solo controla visibilidad; la ruta también debe exig
 Copia el original correspondiente si necesitas partir de su estructura. Sin personalización, se utiliza el del paquete. El [footer](footer.md) se configura por separado.
 
 Los módulos pueden aportar acciones en `parts/header-actions/` y sus recursos en `app/views/templates/meta/admin/`. La campana de Notificaciones aparece solo cuando se instala ese módulo.
+
+### Logotipos del panel
+
+El parcial nativo muestra el nombre del sitio. Para usar dos logotipos, crea `app/views/admin-panel/parts/brand.php` con las rutas de las imágenes de tu proyecto:
+
+```php
+<?php $name = htmlspecialchars((string)site_name, ENT_QUOTES, 'UTF-8'); ?>
+<img class="admin-brand-light" src="<?= htmlspecialchars(site_url . 'public/img/logo-claro.svg', ENT_QUOTES, 'UTF-8') ?>" alt="<?= $name ?>">
+<img class="admin-brand-dark" src="<?= htmlspecialchars(site_url . 'public/img/logo-oscuro.svg', ENT_QUOTES, 'UTF-8') ?>" alt="<?= $name ?>">
+```
+
+La hoja de estilos del panel selecciona la imagen según `data-bs-theme`. Para usar el mismo logotipo en ambos temas, deja una sola imagen sin las clases de tema. El enlace al inicio pertenece a los parciales que incluyen `brand.php`.
 
 ## Estilos y botones
 

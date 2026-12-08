@@ -93,6 +93,7 @@ final class AdminPanelTest extends TestCase
             $render = new \Render();
             $html = $this->renderPage($render, $route);
             self::assertStringContainsString('Informe de prueba', $html);
+            self::assertSame(2, preg_match_all('/class="logo admin-brand[^"]*" href="https:\/\/example\.test\/">\s*Proyecto de prueba\s*<\/a>/', $html));
             $sidebarStart = strpos($html, '<ul class="sidebar-nav"');
             $sidebar = substr($html, $sidebarStart, strpos($html, '</ul>', $sidebarStart) - $sidebarStart);
             self::assertTrue(strpos($sidebar, '>Escritorio</span>') < strpos($sidebar, '>Administración</li>'));
@@ -116,6 +117,11 @@ final class AdminPanelTest extends TestCase
             self::assertArrayNotHasKey('name', $_SESSION['auth']);
             $_SESSION['auth'] = ['name' => '<Ada>', 'email' => 'ada@example.test'];
             self::assertStringContainsString('Hola, &lt;Ada&gt;</span>', $this->renderPage($render, $route));
+
+            file_put_contents($project . '/app/views/admin-panel/parts/brand.php', '<img class="admin-brand-light" src="/light.svg" alt="Proyecto de prueba"><img class="admin-brand-dark" src="/dark.svg" alt="Proyecto de prueba">');
+            $brandHtml = $this->renderPage($render, $route);
+            self::assertSame(2, substr_count($brandHtml, '<img class="admin-brand-light"'));
+            self::assertSame(2, substr_count($brandHtml, '<img class="admin-brand-dark"'));
 
             $publisher->publishProject(['notifications'], $project);
             \GFrame\Modules\ModuleRuntime::initialize(ModuleCatalog::frameworkDefault(), ['admin-panel', 'notifications'], $project);

@@ -4,7 +4,7 @@ $displayName = trim((string)($identity['name'] ?? ''));
 if ($displayName === '') $displayName = explode('@', trim((string)($identity['email'] ?? '')), 2)[0];
 ?>
 <header id="header" class="header fixed-top d-flex align-items-center">
-    <a class="logo d-none d-lg-flex align-items-center text-decoration-none" href="<?= htmlspecialchars((string)site_url, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars((string)site_name, ENT_QUOTES, 'UTF-8') ?></a>
+    <a class="logo admin-brand d-none d-lg-flex align-items-center text-decoration-none" href="<?= htmlspecialchars((string)site_url, ENT_QUOTES, 'UTF-8') ?>"><?php include \GFrame\Modules\ModuleRuntime::file('views', 'admin-panel/parts/brand.php', 'admin-panel'); ?></a>
     <nav class="navbar ms-auto" aria-label="Acciones de la cuenta">
         <ul class="navbar-nav flex-row align-items-center">
             <?php foreach (glob(ABSPATH . 'app/views/admin-panel/parts/header-actions/*.php') ?: [] as $headerAction): include $headerAction; endforeach; ?>
