@@ -165,6 +165,10 @@ Las tarjetas de contenido administrativo, incluidos formularios, filtros, listad
 
 El panel aplica un fondo primario extremadamente tenue a la cabecera en claro y oscuro. Al adaptar una vista anterior, mueve su título desde el cuerpo a la cabecera; no dupliques el título ni simules esa estructura con CSS. Los encabezados de subsecciones permanecen dentro del contenido. Las clases explícitas de estado o fondo conservan su prioridad.
 
+### Edición con panel de publicación
+
+Organiza el formulario con el contenido principal en una columna ancha y un panel a la derecha para Guardar, Vista previa, el estado de publicación y la portada, cuando corresponda. En móvil, coloca el panel después del contenido principal. Ambos lados pertenecen al mismo formulario y la vista previa conserva los cambios pendientes de guardar.
+
 ### Botones outline con fondo tenue
 
 Añade `btn-outline-subtle` junto a la variante outline que necesites:
@@ -178,7 +182,7 @@ El modificador aplica el color del botón con un 5 % de opacidad sobre la superf
 
 Personaliza colores, tipografía, bordes y sombras en `public/css/variables.css`. Registra el CSS administrativo propio después de los recursos compartidos. No edites los originales dentro de Composer.
 
-Al ajustar el modo oscuro de un proyecto, comprueba que la cabecera se distinga del cuerpo de la tarjeta. Reutiliza las variables de superficie y de texto para los títulos, iconos, bordes, botones outline y textos de ejemplo en los campos. Comprueba también los estados de interacción y conserva los colores semánticos de las cabeceras de estado.
+Si el diseño une la cabecera y el cuerpo en una sola superficie en modo claro, conserva esa misma relación en modo oscuro. Reutiliza las variables de superficie y de texto para los títulos, iconos, bordes, botones outline y textos de ejemplo en los campos. Comprueba también los estados de interacción y conserva los colores semánticos de las cabeceras de estado.
 
 Los botones de acciones de listados usan:
 

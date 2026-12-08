@@ -49,6 +49,12 @@ Before delivery, compare title/subtitle/actions, card spacing and padding, foote
 
 The admin `.pagetitle` headings are inline-block. Put supporting text in `span.d-block` below the heading, inside the same title wrapper; use the existing title-and-adjacent-action structure. Campaign creation and editing share delivery controls. Group content separately from delivery, keep date and frequency on the same responsive row, and put channels last among the delivery fields, before preview/test and final actions. Use distinct emphasis for preview/test controls versus Cancel and the primary action. Notification header dropdowns are module-owned; admin header actions must not inherit the public mobile navigation drawer's static dropdown or full-height list rules.
 
+### Edición con panel lateral de publicación
+
+Usa este patrón cuando editar contenido y preparar su publicación son tareas de la misma vista. Coloca el contenido principal en una columna amplia y las tarjetas de acciones, estado de publicación y portada en una columna derecha. La proporción 8/4 de Bootstrap sirve como punto de partida. En pantallas estrechas, muestra primero el contenido y luego el panel, con el mismo orden de lectura y de foco.
+
+Usa un solo formulario para las dos columnas. Guardar envía el contenido y sus opciones de publicación. Vista previa muestra los valores actuales sin guardar. Mantén las acciones de publicación en el panel y el regreso en las migas de pan o en la navegación lateral. Usa `h2.card-title` en las tarjetas de ambas columnas, incluso cuando el grupo tenga un encabezado de sección. Comprueba su tamaño, peso, icono y espaciado frente a una tarjeta aprobada del mismo tipo.
+
 ## Layout Preference
 
 Prefer this order for layout decisions:
@@ -66,7 +72,7 @@ Use `section` for independently identifiable groups of content or component exam
 
 ## Form Structure
 
-Use standard Bootstrap form markup with clear labels.
+Use standard Bootstrap form markup with clear labels. For related groups within one form, use `fieldset` and `legend`. A bordered fieldset can place the legend in the border, with its own internal spacing and the same surface as the card.
 
 If HTML5 validation is active:
 

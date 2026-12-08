@@ -59,7 +59,7 @@ For GFrame admin title/actions, cards, forms and acceptance details, follow the 
 ## Visual Decisions
 
 - Prefer the application's type scale, spacing rhythm, borders, and Bootstrap variables before adding new tokens.
-- En modo oscuro, usa las variables de superficie y texto de `variables.css` y Bootstrap para distinguir la cabecera del cuerpo de la tarjeta. Comprueba el contraste de los iconos, los botones outline, los textos de ejemplo y las etiquetas sobre sus superficies reales. Conserva los colores semánticos y verifica el aspecto en claro.
+- Usa las variables de superficie y texto de `variables.css` y Bootstrap. Si la cabecera comparte el fondo del cuerpo en modo claro, conserva esa misma relación en oscuro. Comprueba el contraste de los iconos, los botones outline, los textos de ejemplo y las etiquetas sobre sus superficies reales. Conserva los colores semánticos y verifica el aspecto en claro.
 - Use one clear accent and a restrained surface hierarchy.
 - Radius and shadow communicate containment and elevation; do not apply them uniformly to every block.
 - Add icons only when they improve recognition or affordance. Pair unfamiliar icons with text.
