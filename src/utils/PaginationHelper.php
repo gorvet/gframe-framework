@@ -97,8 +97,11 @@ final class PaginationHelper
         $pages = self::buildPageItems($totalPages, $page, 5);
         $escape = static fn(string $value): string => htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
         $id = trim($options['id'] ?? '');
-        $alignments = ['start' => 'justify-content-start', 'center' => 'justify-content-center', 'end' => 'justify-content-end'];
-        $alignment = $alignments[$options['align'] ?? 'end'] ?? $alignments['end'];
+        $alignment = match ($options['align'] ?? 'end') {
+            'start' => 'justify-content-start',
+            'center' => 'justify-content-center',
+            default => 'justify-content-end',
+        };
         $label = $options['label'] ?? ($id === '' ? 'all_items_pagination' : 'Paginación');
         $url = $options['url'] ?? null;
         $data = $options['data'] ?? [];
